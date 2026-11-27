@@ -13,7 +13,7 @@ xfin = -0.638;   % m
 %% Myring
 P.a    = 1.91e-1;  P.aoff = 1.65e-2;  P.n  = 2.00;
 P.c    = 5.41e-1;  P.th   = 4.36e-1;  P.d  = 1.91e-1;
-P.lf   = 8.28e-1;  P.l    = 1.331e0;
+P.lf   = 8.28e-1;  P.l    = 1.331;
 
 %% Limites de integracion (x, + hacia proa, origen en CB)
 xt  = -7.21e-1;  xt2 = -2.18e-1;

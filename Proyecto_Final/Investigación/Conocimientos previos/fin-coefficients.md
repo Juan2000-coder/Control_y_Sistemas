@@ -22,8 +22,8 @@ Las velocidades lineales locales en el centro de presión de las aletas $(x_{\ma
 
 $$
 \begin{aligned}
-u_{\mathrm{fin}} &= u+z_{\mathrm{fin}}q-y_{\mathrm{fin}}r $
-v_{\mathrm{fin}} &= v+x_{\mathrm{fin}}r-z_{\mathrm{fin}}p $
+u_{\mathrm{fin}} &= u+z_{\mathrm{fin}}q-y_{\mathrm{fin}}r \\
+v_{\mathrm{fin}} &= v+x_{\mathrm{fin}}r-z_{\mathrm{fin}}p \\
 w_{\mathrm{fin}} &= w+y_{\mathrm{fin}}p-x_{\mathrm{fin}}q
 \end{aligned}
 $$
@@ -34,7 +34,7 @@ $$
 \begin{aligned}
 \beta_{re} &= \arctan\left(\frac{v_{\mathrm{fin}}}{u_{\mathrm{fin}}}\right)
 \approx \frac{v_{\mathrm{fin}}}{u_{\mathrm{fin}}}
-\approx \frac{v+x_{\mathrm{fin}}r}{u} $
+\approx \frac{v+x_{\mathrm{fin}}r}{u} \\
 \beta_{se} &= \arctan\left(\frac{w_{\mathrm{fin}}}{u_{\mathrm{fin}}}\right)
 \approx \frac{w_{\mathrm{fin}}}{u_{\mathrm{fin}}}
 \approx \frac{w-x_{\mathrm{fin}}q}{u}
@@ -47,7 +47,7 @@ Las deflexiones efectivas, con la convención de signos adoptada, son:
 
 $$
 \begin{aligned}
-\delta_{re} &= \delta_r-\beta_{re} $
+\delta_{re} &= \delta_r-\beta_{re} \\
 \delta_{se} &= \delta_s+\beta_{se}
 \end{aligned}
 $$
@@ -73,11 +73,11 @@ $$
 
 $$
 \begin{aligned}
-Y_{uu\delta_r} &= -Y_{uv,f}= A_{\mathrm{fin}} $
-Z_{uu\delta_s} &= Z_{uw,f}= -A_{\mathrm{fin}} $
-Y_{ur,f} &= -Z_{uq,f}= -A_{\mathrm{fin}}x_{\mathrm{fin}}$
-M_{uu\delta_s} &= M_{uw,f}= A_{\mathrm{fin}}x_{\mathrm{fin}} $
-N_{uu\delta_r} &= -N_{uv,f}= A_{\mathrm{fin}}x_{\mathrm{fin}} $
+Y_{uu\delta_r} &= -Y_{uv,f}= A_{\mathrm{fin}} \\
+Z_{uu\delta_s} &= Z_{uw,f}= -A_{\mathrm{fin}} \\
+Y_{ur,f} &= -Z_{uq,f}= -A_{\mathrm{fin}}x_{\mathrm{fin}}\\
+M_{uu\delta_s} &= M_{uw,f}= A_{\mathrm{fin}}x_{\mathrm{fin}} \\
+N_{uu\delta_r} &= -N_{uv,f}= A_{\mathrm{fin}}x_{\mathrm{fin}} \\
 M_{uq,f} &= N_{ur,f}= -A_{\mathrm{fin}}x_{\mathrm{fin}}^2
 \end{aligned}
 $$

@@ -78,6 +78,20 @@ $$
 
 Este resultado ya contempla el par; no debe multiplicarse otra vez por dos. La hipótesis hidrodinámica central es `C_L ≈ C_Lα δ_e`, es decir, una curva de lift lineal con pendiente constante.
 
+*Nota acerca del AR:* Según el Claude, el echo de que se tenga $AR_e = 2*AR$ es debido a que se hace una artimaña de considerar un espejo en la raíz del fin en donde se une al casco dado que la fórmula a secas es para una aleta completa y no para media ala.
+No, la reflexión **no** es el otro rudder. Es una aleta **imaginaria**, que existe sólo en el cálculo.
+
+La fórmula de Hoerner,
+
+$$C_{L\alpha}=\left[\frac{1}{2\pi\bar a}+\frac{1}{\pi AR}\right]^{-1},$$
+
+está pensada para un ala **aislada**, con punta libre en **los dos** extremos. La aleta del REMUS tiene punta libre sólo en uno (el otro extremo está pegado al casco). Para poder usar la fórmula, se reemplaza el casco por una aleta espejo. Con eso queda un ala completa, con puntas libres en los dos extremos, a la que la fórmula sí se puede aplicar.
+
+**Por qué se puede hacer.** El casco no deja pasar el flujo a través de él. Es decir la componente normal al casco de la velocidad del flujo en la superficie del caso tiene que ser nula porque no lo puede atravesar. En el plano del espejo, en un ala completa simétrica, el flujo tampoco lo cruza porque si lo cruzara no sería un plano de simetría (la única manera de conservar la continuidad en ese plano es que la componente normal a ese plano de la velocidad del fluido sea nula). Entonces el flujo alrededor de la aleta real es el mismo en los dos casos, y el lift por unidad de área es el mismo. Por eso se usa $C_{L\alpha}$ del ala completa en la aleta real:
+
+- Ala completa: envergadura $2b$, área $2S$, y $AR=(2b)^2/(2S)=2b^2/S$.
+- Ese valor es el $AR_e$ de la tesis.
+
 ## 3. Aproximaciones geométricas y su error
 
 ### 3.1 Casco: ángulo pequeño y velocidad longitudinal dominante

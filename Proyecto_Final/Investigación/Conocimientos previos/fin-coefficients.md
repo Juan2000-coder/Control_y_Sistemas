@@ -13,13 +13,6 @@ C_{L\alpha}=\frac{\mathrm{d}C_L}{\mathrm{d}\alpha}
 =\left[\frac{1}{2\bar{a}\pi}+\frac{1}{\pi AR_e}\right]^{-1}
 $$
 
-
-Con los parámetros de la tabla:
-
-$$
-AR_{\mathrm{fin}}=1.1044,\qquad AR_e=2.2089,\qquad C_{L\alpha}=3.1158\ \mathrm{rad}^{-1}
-$$
-
 La expresión supone un factor de eficiencia de envergadura igual a uno, tal como está escrita.
 
 
@@ -29,8 +22,8 @@ Las velocidades lineales locales en el centro de presión de las aletas $(x_{\ma
 
 $$
 \begin{aligned}
-u_{\mathrm{fin}} &= u+z_{\mathrm{fin}}q-y_{\mathrm{fin}}r \\
-v_{\mathrm{fin}} &= v+x_{\mathrm{fin}}r-z_{\mathrm{fin}}p \\
+u_{\mathrm{fin}} &= u+z_{\mathrm{fin}}q-y_{\mathrm{fin}}r $
+v_{\mathrm{fin}} &= v+x_{\mathrm{fin}}r-z_{\mathrm{fin}}p $
 w_{\mathrm{fin}} &= w+y_{\mathrm{fin}}p-x_{\mathrm{fin}}q
 \end{aligned}
 $$
@@ -41,7 +34,7 @@ $$
 \begin{aligned}
 \beta_{re} &= \arctan\left(\frac{v_{\mathrm{fin}}}{u_{\mathrm{fin}}}\right)
 \approx \frac{v_{\mathrm{fin}}}{u_{\mathrm{fin}}}
-\approx \frac{v+x_{\mathrm{fin}}r}{u} \\
+\approx \frac{v+x_{\mathrm{fin}}r}{u} $
 \beta_{se} &= \arctan\left(\frac{w_{\mathrm{fin}}}{u_{\mathrm{fin}}}\right)
 \approx \frac{w_{\mathrm{fin}}}{u_{\mathrm{fin}}}
 \approx \frac{w-x_{\mathrm{fin}}q}{u}
@@ -54,7 +47,7 @@ Las deflexiones efectivas, con la convención de signos adoptada, son:
 
 $$
 \begin{aligned}
-\delta_{re} &= \delta_r-\beta_{re} \\
+\delta_{re} &= \delta_r-\beta_{re} $
 \delta_{se} &= \delta_s+\beta_{se}
 \end{aligned}
 $$
@@ -80,19 +73,24 @@ $$
 
 $$
 \begin{aligned}
-Y_{uu\delta_r} &= -Y_{uv,f}= A_{\mathrm{fin}} \\
-Z_{uu\delta_s} &= Z_{uw,f}= -A_{\mathrm{fin}} \\
-Y_{ur,f} &= -Z_{uq,f}= -A_{\mathrm{fin}}x_{\mathrm{fin}}\\
-M_{uu\delta_s} &= M_{uw,f}= A_{\mathrm{fin}}x_{\mathrm{fin}} \\
-N_{uu\delta_r} &= -N_{uv,f}= A_{\mathrm{fin}}x_{\mathrm{fin}} \\
+Y_{uu\delta_r} &= -Y_{uv,f}= A_{\mathrm{fin}} $
+Z_{uu\delta_s} &= Z_{uw,f}= -A_{\mathrm{fin}} $
+Y_{ur,f} &= -Z_{uq,f}= -A_{\mathrm{fin}}x_{\mathrm{fin}}$
+M_{uu\delta_s} &= M_{uw,f}= A_{\mathrm{fin}}x_{\mathrm{fin}} $
+N_{uu\delta_r} &= -N_{uv,f}= A_{\mathrm{fin}}x_{\mathrm{fin}} $
 M_{uq,f} &= N_{ur,f}= -A_{\mathrm{fin}}x_{\mathrm{fin}}^2
 \end{aligned}
 $$
 
-Se utiliza:
+## Parámetros
 
-$$
-\rho=1030\ \mathrm{kg/m^3},\qquad x_{\mathrm{fin}}=x_{\mathrm{finpost}}=-6.38\times10^{-1}\ \mathrm{m}
-$$
-
-Con $S_{\mathrm{fin}}=6.65\times10^{-3}\ \mathrm{m^2}$, $b_{\mathrm{fin}}=8.57\times10^{-2}\ \mathrm{m}$ y $\bar{a}=0.9$:
+| Parámetro | Valor | Unidades | Descripción |
+| :--- | :---: | :---: | :--- |
+| $\rho$ | $1030$ | $\mathrm{kg/m^3}$ | Densidad del agua |
+| $S_{\mathrm{fin}}$ | $6.65 \times 10^{-3}$ | $\mathrm{m^2}$ | Área en planta de una aleta |
+| $b_{\mathrm{fin}}$ | $8.57 \times 10^{-2}$ | $\mathrm{m}$ | Envergadura (*span*) de una aleta |
+| $x_{\mathrm{fin}}$ ($x_{\mathrm{finpost}}$) | $-6.38 \times 10^{-1}$ | $\mathrm{m}$ | Posición axial del centro de presión de las aletas |
+| $\bar{a}$ | $0.9$ | $\mathrm{n/a}$ | Parámetro de pendiente de lift |
+| $AR_{\mathrm{fin}}$ | $1.1044$ | $\mathrm{n/a}$ | Relación de aspecto geométrica |
+| $AR_e$ | $2.2089$ | $\mathrm{n/a}$ | Relación de aspecto efectiva |
+| $C_{L\alpha}$ | $3.1158$ | $\mathrm{rad^{-1}}$ | Pendiente de lift de la aleta |

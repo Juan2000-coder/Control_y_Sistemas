@@ -8,7 +8,7 @@ $$
 
 con:
 * $\rho = 1030\ \mathrm{kg/m^3}$
-* $c_{\mathrm{d}} = 0.27$ **(placeholder)**
+* $c_{\mathrm{d}} = 0.27$
 * $A_f = 2.85 \times 10^{-2}\ \mathrm{m^2}$
 
 *Nota sobre $c_{\mathrm{d}}$:* el valor $0.2510$ del md anterior era un error: es el coeficiente $\beta$ de Blevins para $l/d=7$, no un $c_d$. El texto de la tesis de Prestero usa el valor medido en ensayo ($\approx 0.27$). Ojo: el $X_{u|u|}=-1.62$ que aparece en sus tablas corresponde a $c_d \approx 0.11$ (ver $-1.62 / (\tfrac12 \rho A_f)$). Definir cuál usar.
@@ -36,7 +36,7 @@ K_{\dot{p}} = -a_{44} = -\int_{x_{f}}^{x_{f2}} \frac{2}{\pi}\rho a^4\,\mathrm{d}
 $$
 
 con:
-* $a = 0.1172\ \mathrm{m}$ (altura efectiva de aleta, según el texto del paper)
+* $a = 0.131\ \mathrm{m}$ (altura efectiva de aleta, de acuerdo a dibujo del paper)
 * $x_{f} = -6.85 \times 10^{-1}\ \mathrm{m}$
 * $x_{f2} = -6.11 \times 10^{-1}\ \mathrm{m}$
 
@@ -78,6 +78,8 @@ $$
 *Nota de signo:* el md anterior tenía $-\tfrac12\rho d^2 c_{yd\beta}x_{cp}$. Con $M = -xZ$ y $x_{cp}<0$, $M_{uw,l}<0$ (proa hacia abajo, efecto veleta estabilizante), que además es consistente con las tablas del paper ($M_{uw}\approx 24.0$ total, con Munk $\approx +34.6$ y aletas $\approx -6.15$ implican body lift $\approx -4.4$, sujeto a que el OCR de la tesis sea correcto).
 
 con:
-* $x_{\mathrm{cp}} = -3.21 \times 10^{-1}\ \mathrm{m}$ **(placeholder)**
+* $x_{\mathrm{cp}} = -0.254\ \mathrm{m}$
 
 *Nota sobre $x_{\mathrm{cp}}$:* el método del paper (centro de presión a $0.65\,l$ desde la proa) da $x_{b2} - 0.65\,l = 0.610 - 0.65\cdot1.33 = -0.254\ \mathrm{m}$. El valor $-0.321\ \mathrm{m}$ corresponde a $0.70\,l$. Verificar la fuente.
+
+*Nota sobre la fórmula:* Acá es donde los autores dicen que probaron métodos empíricos basados en datos y uno teórico, pero había mucha variabilidad entonces eligieron Hoerner poque parecía mas trusty.

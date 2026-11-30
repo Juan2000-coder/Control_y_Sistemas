@@ -20,8 +20,8 @@ Velocidades lineales locales en el centro de presión de las aletas $(x_{\mathrm
 
 $$
 \begin{aligned}
-u_{\mathrm{fin}} &= u + z_{\mathrm{fin}}q - y_{\mathrm{fin}}r \\
-v_{\mathrm{fin}} &= v + x_{\mathrm{fin}}r - z_{\mathrm{fin}}p \\
+u_{\mathrm{fin}} &= u + z_{\mathrm{fin}}q - y_{\mathrm{fin}}r $
+v_{\mathrm{fin}} &= v + x_{\mathrm{fin}}r - z_{\mathrm{fin}}p $
 w_{\mathrm{fin}} &= w + y_{\mathrm{fin}}p - x_{\mathrm{fin}}q
 \end{aligned}
 $$
@@ -30,7 +30,7 @@ $$
 
 $$
 \begin{aligned}
-\beta_{re} &= \frac{v_{\mathrm{fin}}}{u_{\mathrm{fin}}} \approx \frac{1}{u}(v + x_{\mathrm{fin}}r) \\
+\beta_{re} &= \frac{v_{\mathrm{fin}}}{u_{\mathrm{fin}}} \approx \frac{1}{u}(v + x_{\mathrm{fin}}r) $
 \beta_{se} &= \frac{w_{\mathrm{fin}}}{u_{\mathrm{fin}}} \approx \frac{1}{u}(w - x_{\mathrm{fin}}q)
 \end{aligned}
 $$
@@ -39,7 +39,7 @@ $$
 
 $$
 \begin{aligned}
-\delta_{re} &= \delta_r - \beta_{re} \\
+\delta_{re} &= \delta_r - \beta_{re} $
 \delta_{se} &= \delta_s + \beta_{se}
 \end{aligned}
 $$
@@ -52,8 +52,8 @@ $$
 
 $$
 \begin{aligned}
-Y_{uu\delta_r} &= -Y_{uv,f} = \rho c_{L\alpha} S_{\mathrm{fin}} \\
-Z_{uu\delta_s} &= Z_{uw,f} = -\rho c_{L\alpha} S_{\mathrm{fin}} \\
+Y_{uu\delta_r} &= -Y_{uv,f} = \rho c_{L\alpha} S_{\mathrm{fin}} $
+Z_{uu\delta_s} &= Z_{uw,f} = -\rho c_{L\alpha} S_{\mathrm{fin}} $
 Y_{ur,f} &= -Z_{uq,f} = -\rho c_{L\alpha} S_{\mathrm{fin}} x_{\mathrm{fin}}
 \end{aligned}
 $$
@@ -62,8 +62,8 @@ $$
 
 $$
 \begin{aligned}
-M_{uu\delta_s} &= M_{uw,f} = \rho c_{L\alpha} S_{\mathrm{fin}} x_{\mathrm{fin}} \\
-N_{uu\delta_r} &= -N_{uv,f} = \rho c_{L\alpha} S_{\mathrm{fin}} x_{\mathrm{fin}} \\
+M_{uu\delta_s} &= M_{uw,f} = \rho c_{L\alpha} S_{\mathrm{fin}} x_{\mathrm{fin}} $
+N_{uu\delta_r} &= -N_{uv,f} = \rho c_{L\alpha} S_{\mathrm{fin}} x_{\mathrm{fin}} $
 M_{uq,f} &= N_{ur,f} = -\rho c_{L\alpha} S_{\mathrm{fin}} x_{\mathrm{fin}}^2
 \end{aligned}
 $$

@@ -15,7 +15,7 @@ rho=1.2;                % Air density [kg/m^3]
 CD=0.5;                 % Drag coefficient [-]
 Af=4;                   % Front area [m^2]
 rw=0.5;                 % Wheel radius [m]
-f=0.015;                % Rolling resistance coefficient [-]\\
+f=0.015;                % Rolling resistance coefficient [-]$
 
 
 %---------------------------------------------------

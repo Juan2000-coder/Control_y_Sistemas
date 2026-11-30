@@ -36,7 +36,7 @@ $$n_{1:3}=n,\qquad n_{4:6}=r\times n$$
 
 Por un lado tenemos el modelo dinámico del cuerpo rígido (ver [modelo-dinamico-del-cuerpo-rigido.md](./modelo-dinamico-del-cuerpo-rigido.md)):
 
-$$M_{RB}\dot\nu+C_{RB}(\nu)\nu=\tau_{ext},\qquad M_{RB}=\begin{bmatrix}mI_3&-mS(r_g)\\ mS(r_g)&I_b\end{bmatrix}$$
+$$M_{RB}\dot\nu+C_{RB}(\nu)\nu=\tau_{ext},\qquad M_{RB}=\begin{bmatrix}mI_3&-mS(r_g)$ mS(r_g)&I_b\end{bmatrix}$$
 
 con $\tau_{ext}$ las fuerzas y momentos externos sobre el cuerpo (incluyen al fluido), $r_g$ la posición del centro de gravedad respecto al origen de $\{b\}$ e $I_b$ la inercia respecto a ese origen.
 
@@ -304,7 +304,7 @@ $$T=\tfrac12\nu^TM\nu,\qquad M=M_{RB}+M_A$$
 
 ## 13. Ecuaciones de Kirchhoff
 
-Escribimos $M$ en bloques $3\times3$, $M=\begin{bmatrix}M_{11}&M_{12}\\M_{21}&M_{22}\end{bmatrix}$. Definimos el impulso (momento) lineal $P$ y angular $\Pi$ del sistema cuerpo + fluido a partir de la energía:
+Escribimos $M$ en bloques $3\times3$, $M=\begin{bmatrix}M_{11}&M_{12}$M_{21}&M_{22}\end{bmatrix}$. Definimos el impulso (momento) lineal $P$ y angular $\Pi$ del sistema cuerpo + fluido a partir de la energía:
 
 $$P=\frac{\partial T}{\partial\nu_1}=M_{11}\nu_1+M_{12}\nu_2,\qquad \Pi=\frac{\partial T}{\partial\nu_2}=M_{21}\nu_1+M_{22}\nu_2$$
 
@@ -324,7 +324,7 @@ $$\dot P+\nu_2\times P=F,\qquad \dot\Pi+\nu_2\times\Pi+\nu_1\times P=\tau$$
 
 Derivando ($M$ constante) y pasando a forma matricial:
 
-$$\boxed{M\dot\nu+C(\nu)\nu=\tau_{ext}},\qquad C(\nu)=\begin{bmatrix}0&-S(M_{11}\nu_1+M_{12}\nu_2)\\-S(M_{11}\nu_1+M_{12}\nu_2)&-S(M_{21}\nu_1+M_{22}\nu_2)\end{bmatrix}$$
+$$\boxed{M\dot\nu+C(\nu)\nu=\tau_{ext}},\qquad C(\nu)=\begin{bmatrix}0&-S(M_{11}\nu_1+M_{12}\nu_2)$-S(M_{11}\nu_1+M_{12}\nu_2)&-S(M_{21}\nu_1+M_{22}\nu_2)\end{bmatrix}$$
 
 Esa fórmula vale para cualquier $M$ simétrica constante: con $M_{RB}$ da $C_{RB}$, con $M_A$ da $C_A$, y con $M$ da $C$ total. Por eso no hay que integrar el resto de las presiones: Kirchhoff mete cuerpo y fluido en una sola energía, las interacciones quedan "escondidas" pero todas dentro del modelo.
 
@@ -342,11 +342,11 @@ Esto es el modelo **sin** viscosidad, corriente ni gravedad.
 
 **Cinemática.** Falta reemplazar $\nu_2$ por las variables que representan la orientación. Con ángulos de Euler:
 
-$$\dot\eta=J(\eta)\nu=\begin{bmatrix}R(\Theta)&0\\0&T(\Theta)\end{bmatrix}\nu,\qquad T(\Theta)=\begin{bmatrix}1&s_\phi t_\theta&c_\phi t_\theta\\0&c_\phi&-s_\phi\\0&s_\phi/c_\theta&c_\phi/c_\theta\end{bmatrix}$$
+$$\dot\eta=J(\eta)\nu=\begin{bmatrix}R(\Theta)&0$0&T(\Theta)\end{bmatrix}\nu,\qquad T(\Theta)=\begin{bmatrix}1&s_\phi t_\theta&c_\phi t_\theta$0&c_\phi&-s_\phi$0&s_\phi/c_\theta&c_\phi/c_\theta\end{bmatrix}$$
 
 $R=R_z(\psi)R_y(\theta)R_x(\phi)$, con $R_x,R_y,R_z$ las rotaciones elementales alrededor de cada eje. $T$ es singular en $\theta=\pm90^\circ$. Alternativa sin singularidad: cuaternión unitario $q=[w;\,\epsilon]$ ($w$ escalar, $\epsilon\in\mathbb R^3$; $q$ y $-q$ son la misma orientación):
 
-$$\dot\eta_1=R(q)\nu_1,\qquad \dot q=\tfrac12\begin{bmatrix}-\epsilon^T\\ wI_3+S(\epsilon)\end{bmatrix}\nu_2,\qquad R(q)=I_3+2wS(\epsilon)+2S(\epsilon)^2,\quad \|q\|=1$$
+$$\dot\eta_1=R(q)\nu_1,\qquad \dot q=\tfrac12\begin{bmatrix}-\epsilon^T$ wI_3+S(\epsilon)\end{bmatrix}\nu_2,\qquad R(q)=I_3+2wS(\epsilon)+2S(\epsilon)^2,\quad \|q\|=1$$
 
 La ecuación dinámica en $\nu$ no cambia. Lo que cambia: (i) la cinemática de arriba (7 variables de pose con la restricción $\|q\|=1$, que hay que renormalizar al integrar); (ii) $R(q)$ reemplaza a $R(\Theta)$ en $g=-\left[R^T(f_g+f_b);\ r_g\times R^Tf_g+r_b\times R^Tf_b\right]$, con $f_g=[0,0,W]^T$ y $f_b=[0,0,-B]^T$ las fuerzas de peso y de empuje en $\{n\}$; (iii) el error de orientación para control: sea $q_d=[w_d;\epsilon_d]$ el cuaternión de orientación **deseada** (la referencia, equivalente a los $\phi_d,\theta_d,\psi_d$ que se quieren). El error es $\tilde q=q_d^{-1}\otimes q=[\tilde w;\tilde\epsilon]$, donde $q_d^{-1}=[w_d;-\epsilon_d]$ es el inverso (conjugado) y $\otimes$ el producto de cuaterniones, $a\otimes b=[a_wb_w-a_\epsilon\cdot b_\epsilon;\ a_wb_\epsilon+b_wa_\epsilon+a_\epsilon\times b_\epsilon]$. Si $q=q_d$ entonces $\tilde q=[1;0]$, así que $\tilde\epsilon$ (3 componentes) es el error: vale 0 cuando la orientación coincide con la deseada. Como $q$ y $-q$ son la misma orientación, se elige el signo de $\tilde q$ tal que $\tilde w\ge0$; (iv) las referencias en Euler se convierten a cuaternión.
 
@@ -354,7 +354,7 @@ La ecuación dinámica en $\nu$ no cambia. Lo que cambia: (i) la cinemática de 
 
 **Gravedad y empuje.** Con peso $W=mg$, empuje $B=\rho gV_d$, centro de gravedad $r_g=[x_g,y_g,z_g]$ y de flotación $r_b=[x_b,y_b,z_b]$ (NED):
 
-$$g(\eta)=\begin{bmatrix}(W-B)s_\theta\\-(W-B)c_\theta s_\phi\\-(W-B)c_\theta c_\phi\\-(y_gW-y_bB)c_\theta c_\phi+(z_gW-z_bB)c_\theta s_\phi\\(z_gW-z_bB)s_\theta+(x_gW-x_bB)c_\theta c_\phi\\-(x_gW-x_bB)c_\theta s_\phi-(y_gW-y_bB)s_\theta\end{bmatrix}$$
+$$g(\eta)=\begin{bmatrix}(W-B)s_\theta$-(W-B)c_\theta s_\phi$-(W-B)c_\theta c_\phi$-(y_gW-y_bB)c_\theta c_\phi+(z_gW-z_bB)c_\theta s_\phi$(z_gW-z_bB)s_\theta+(x_gW-x_bB)c_\theta c_\phi$-(x_gW-x_bB)c_\theta s_\phi-(y_gW-y_bB)s_\theta\end{bmatrix}$$
 
 Caso típico, $W=B$, $x_g=x_b$, $y_g=y_b$: solo quedan $g_4=W\,BG_z\,c_\theta s_\phi$ y $g_5=W\,BG_z\,s_\theta$, con $BG_z=z_g-z_b>0$ si G está debajo de B. Entonces **roll y pitch tienen estabilidad pasiva** (rigidez $W\,BG_z$), y surge, sway, heave y yaw no tienen restitución.
 

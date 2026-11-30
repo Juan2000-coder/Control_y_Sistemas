@@ -4,13 +4,13 @@
         {
             "type": "shell",
             "label": "C/C++: gcc.exe build active file",
-            "command": "C:\\msys64\\ucrt64\\bin\\gcc.exe",
+            "command": "C:$msys64$ucrt64$bin$gcc.exe",
             "args": [
                 "-fdiagnostics-color=always",
                 "-g",
                 "${file}",
                 "-o",
-                "${fileDirname}\\${fileBasenameNoExtension}.exe"
+                "${fileDirname}$${fileBasenameNoExtension}.exe"
             ],
             "options": {
                 "cwd": "${fileDirname}"
@@ -27,13 +27,13 @@
         {
             "type": "shell",
             "label": "ex_01",
-            "command": "C:\\msys64\\ucrt64\\bin\\gcc.exe",
+            "command": "C:$msys64$ucrt64$bin$gcc.exe",
             "args": [
                 "-Wall",
                 "-std=c99",
                 "${file}",
                 "-o",
-                "${fileDirname}\\${fileBasenameNoExtension}.exe"
+                "${fileDirname}$${fileBasenameNoExtension}.exe"
             ],
             "options": {
                 "cwd": "${fileDirname}"
@@ -49,13 +49,13 @@
         {
             "type": "shell",
             "label": "ex_02",
-            "command": "C:\\msys64\\ucrt64\\bin\\gcc.exe",
+            "command": "C:$msys64$ucrt64$bin$gcc.exe",
             "args": [
                 "-Wall",
                 "-std=c99",
                 "${file}",
                 "-o",
-                "${fileDirname}\\${fileBasenameNoExtension}.exe",
+                "${fileDirname}$${fileBasenameNoExtension}.exe",
                 "-lm",
                 "-frounding-math",
                 "-fsignaling-nans"
@@ -74,13 +74,13 @@
         {
             "type": "shell",
             "label": "ex_03",
-            "command": "C:\\msys64\\ucrt64\\bin\\gcc.exe",
+            "command": "C:$msys64$ucrt64$bin$gcc.exe",
             "args": [
                 "-Wall",
                 "-std=c99",
                 "${file}",
                 "-o",
-                "${fileDirname}\\${fileBasenameNoExtension}.exe",
+                "${fileDirname}$${fileBasenameNoExtension}.exe",
                 "-lm",
                 "-fsignaling-nans"
             ],
@@ -98,14 +98,14 @@
         {
             "type": "shell",
             "label": "ex_04",
-            "command": "C:\\msys64\\ucrt64\\bin\\gcc.exe",
+            "command": "C:$msys64$ucrt64$bin$gcc.exe",
             "args": [
                 "-Wall",
                 "-std=c99",
                 "-O3",
                 "${file}",
                 "-o",
-                "${fileDirname}\\${fileBasenameNoExtension}.exe",
+                "${fileDirname}$${fileBasenameNoExtension}.exe",
                 "-lm",
                 "-march=corei7",
                 "-frounding-math",
@@ -125,14 +125,14 @@
         {
             "type": "shell",
             "label": "ex_05",
-            "command": "C:\\msys64\\ucrt64\\bin\\gcc.exe",
+            "command": "C:$msys64$ucrt64$bin$gcc.exe",
             "args": [
                 "-Wall",
                 "-std=c99",
                 "-O3",
                 "${file}",
                 "-o",
-                "${fileDirname}\\${fileBasenameNoExtension}.exe",
+                "${fileDirname}$${fileBasenameNoExtension}.exe",
                 "-lm",
                 "-march=corei7",
                 "-frounding-math"
@@ -151,14 +151,14 @@
         {
             "type": "shell",
             "label": "ex_06",
-            "command": "C:\\msys64\\ucrt64\\bin\\gcc.exe",
+            "command": "C:$msys64$ucrt64$bin$gcc.exe",
             "args": [
                 "-Wall",
                 "-std=c99",
                 "-O3",
                 "${file}",
                 "-o",
-                "${fileDirname}\\${fileBasenameNoExtension}.exe",
+                "${fileDirname}$${fileBasenameNoExtension}.exe",
                 "-lm",
                 "-frounding-math",
                 "-fsignaling-nans",
@@ -178,14 +178,14 @@
         {
             "type": "shell",
             "label": "Prueba",
-            "command": "C:\\msys64\\ucrt64\\bin\\gcc.exe",
+            "command": "C:$msys64$ucrt64$bin$gcc.exe",
             "args": [
                 "-Wall",
                 "-std=c99",
                 "-O3",
                 "${file}",
                 "-o",
-                "${fileDirname}\\${fileBasenameNoExtension}.exe",
+                "${fileDirname}$${fileBasenameNoExtension}.exe",
                 "-lm",
                 "-frounding-math"
             ],

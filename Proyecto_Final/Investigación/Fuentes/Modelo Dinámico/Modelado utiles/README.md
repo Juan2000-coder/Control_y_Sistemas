@@ -262,13 +262,13 @@ $$
 **Masa del cuerpo rígido:**
 
 $$
-M_{RB}= \begin{bmatrix} m&0&0&0&mz_g&0\\ 0&m&0&-mz_g&0&mx_g\\ 0&0&m&0&-mx_g&0\\ 0&-mz_g&0&I_{xx}+mz_g^2&0&-mx_gz_g\\ mz_g&0&-mx_g&0&I_{yy}+m(x_g^2+z_g^2)&0\\ 0&mx_g&0&-mx_gz_g&0&I_{zz}+mx_g^2 \end{bmatrix}
+M_{RB}= \begin{bmatrix} m&0&0&0&mz_g&0$ 0&m&0&-mz_g&0&mx_g$ 0&0&m&0&-mx_g&0$ 0&-mz_g&0&I_{xx}+mz_g^2&0&-mx_gz_g$ mz_g&0&-mx_g&0&I_{yy}+m(x_g^2+z_g^2)&0$ 0&mx_g&0&-mx_gz_g&0&I_{zz}+mx_g^2 \end{bmatrix}
 $$
 
 **Masa añadida:**
 
 $$
-M_A= \begin{bmatrix} a_{11}&0&0&0&0&0\\ 0&a_{22}&0&0&0&a_{26}\\ 0&0&a_{22}&0&-a_{26}&0\\ 0&0&0&a_{44}&0&0\\ 0&0&-a_{26}&0&a_{55}&0\\ 0&a_{26}&0&0&0&a_{55} \end{bmatrix}
+M_A= \begin{bmatrix} a_{11}&0&0&0&0&0$ 0&a_{22}&0&0&0&a_{26}$ 0&0&a_{22}&0&-a_{26}&0$ 0&0&0&a_{44}&0&0$ 0&0&-a_{26}&0&a_{55}&0$ 0&a_{26}&0&0&0&a_{55} \end{bmatrix}
 $$
 
 Se utilizaron las aproximaciones:
@@ -286,41 +286,41 @@ $$
 **Coriolis del cuerpo rígido:**
 
 $$
-C_{RB}= \begin{bmatrix} 0&-S(P_{RB})\\ -S(P_{RB})&-S(H_{RB}) \end{bmatrix}
+C_{RB}= \begin{bmatrix} 0&-S(P_{RB})$ -S(P_{RB})&-S(H_{RB}) \end{bmatrix}
 $$
 
 donde:
 
 $$
-P_{RB}= \begin{bmatrix} m(u+z_gq)\\ m(v-z_gp+x_gr)\\ m(w-x_gq) \end{bmatrix}
+P_{RB}= \begin{bmatrix} m(u+z_gq)$ m(v-z_gp+x_gr)$ m(w-x_gq) \end{bmatrix}
 $$
 
 $$
-H_{RB}= \begin{bmatrix} (I_{xx}+mz_g^2)p-mz_gv-mx_gz_gr\\ (I_{yy}+m(x_g^2+z_g^2))q+m(z_gu-x_gw)\\ (I_{zz}+mx_g^2)r+mx_gv-mx_gz_gp \end{bmatrix}
+H_{RB}= \begin{bmatrix} (I_{xx}+mz_g^2)p-mz_gv-mx_gz_gr$ (I_{yy}+m(x_g^2+z_g^2))q+m(z_gu-x_gw)$ (I_{zz}+mx_g^2)r+mx_gv-mx_gz_gp \end{bmatrix}
 $$
 
 **Coriolis de masa añadida:**
 
 $$
-C_A= \begin{bmatrix} 0&-S(P_A)\\ -S(P_A)&-S(H_A) \end{bmatrix}
+C_A= \begin{bmatrix} 0&-S(P_A)$ -S(P_A)&-S(H_A) \end{bmatrix}
 $$
 
 con:
 
 $$
-P_A= \begin{bmatrix} a_{11}u\\ a_{22}v+a_{26}r\\ a_{22}w-a_{26}q \end{bmatrix}, \qquad H_A= \begin{bmatrix} a_{44}p\\ -a_{26}w+a_{55}q\\ a_{26}v+a_{55}r \end{bmatrix}.
+P_A= \begin{bmatrix} a_{11}u$ a_{22}v+a_{26}r$ a_{22}w-a_{26}q \end{bmatrix}, \qquad H_A= \begin{bmatrix} a_{44}p$ -a_{26}w+a_{55}q$ a_{26}v+a_{55}r \end{bmatrix}.
 $$
 
 La matriz antisimétrica se define como:
 
 $$
-S(x)= \begin{bmatrix} 0&-x_3&x_2\\ x_3&0&-x_1\\ -x_2&x_1&0 \end{bmatrix}.
+S(x)= \begin{bmatrix} 0&-x_3&x_2$ x_3&0&-x_1$ -x_2&x_1&0 \end{bmatrix}.
 $$
 
 ### **3. Matriz de drag $D(\nu)$**
 
 $$
-\boxed{ D(\nu)= \begin{bmatrix} -X_{u|u|}|u|&0&0&0&0&0\\ 0&-Y_{v|v|}|v|&0&0&0&-Y_{r|r|}|r|\\ 0&0&-Z_{w|w|}|w|&0&-Z_{q|q|}|q|&0\\ 0&0&0&-K_{p|p|}|p|&0&0\\ 0&0&-M_{w|w|}|w|&0&-M_{q|q|}|q|&0\\ 0&-N_{v|v|}|v|&0&0&0&-N_{r|r|}|r| \end{bmatrix} }
+\boxed{ D(\nu)= \begin{bmatrix} -X_{u|u|}|u|&0&0&0&0&0$ 0&-Y_{v|v|}|v|&0&0&0&-Y_{r|r|}|r|$ 0&0&-Z_{w|w|}|w|&0&-Z_{q|q|}|q|&0$ 0&0&0&-K_{p|p|}|p|&0&0$ 0&0&-M_{w|w|}|w|&0&-M_{q|q|}|q|&0$ 0&-N_{v|v|}|v|&0&0&0&-N_{r|r|}|r| \end{bmatrix} }
 $$
 
 Representa exclusivamente el drag cuadrático.
@@ -332,7 +332,7 @@ $$
 $$
 
 $$
-\boxed{ L= \begin{bmatrix} 0&0&0&0&0&0\\ 0&Y_{uv,l}+Y_{uv,f}&0&0&0&Y_{ur,f}\\ 0&0&Z_{uw,l}+Z_{uw,f}&0&Z_{uq,f}&0\\ 0&0&0&0&0&0\\ 0&0&M_{uw,l}+M_{uw,f}&0&M_{uq,f}&0\\ 0&N_{uv,l}+N_{uv,f}&0&0&0&N_{ur,f} \end{bmatrix} }
+\boxed{ L= \begin{bmatrix} 0&0&0&0&0&0$ 0&Y_{uv,l}+Y_{uv,f}&0&0&0&Y_{ur,f}$ 0&0&Z_{uw,l}+Z_{uw,f}&0&Z_{uq,f}&0$ 0&0&0&0&0&0$ 0&0&M_{uw,l}+M_{uw,f}&0&M_{uq,f}&0$ 0&N_{uv,l}+N_{uv,f}&0&0&0&N_{ur,f} \end{bmatrix} }
 $$
 
 Representa las contribuciones de lift del cuerpo y de los fins. Las contribuciones con subíndice $a$ quedan incorporadas en $C_A$.
@@ -348,7 +348,7 @@ Representa las fuerzas y momentos de restauración hidrostática.
 ### **6. Vector de actuadores**
 
 $$
-\boxed{ \tau_{\mathrm{act}}= \begin{bmatrix} X_{\mathrm{prop}}\\ Y_{uu\delta_r}u^2\delta_r\\ Z_{uu\delta_s}u^2\delta_s\\ K_{\mathrm{prop}}\\ M_{uu\delta_s}u^2\delta_s\\ N_{uu\delta_r}u^2\delta_r \end{bmatrix} }
+\boxed{ \tau_{\mathrm{act}}= \begin{bmatrix} X_{\mathrm{prop}}$ Y_{uu\delta_r}u^2\delta_r$ Z_{uu\delta_s}u^2\delta_s$ K_{\mathrm{prop}}$ M_{uu\delta_s}u^2\delta_s$ N_{uu\delta_r}u^2\delta_r \end{bmatrix} }
 $$
 
 Representa las acciones de los propulsores y de las superficies de control.

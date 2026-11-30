@@ -85,12 +85,17 @@ M_RB = [ m,               0,           0,           0,       m*zg,    -m*yg;
 % que es el Boundary Element Method. NemoH, Captayne, hay otras
 % herramientas de python, etc.
 
-M_A = - [-9.30e-1,        0,           0,               0,            0,             0;
-                 0,         -35.5,           0,               0,            0,         1.93;
-                 0,              0,       -35.5,              0,       -1.93,             0;
-                 0,              0,            0,      -7.04e-2,           0,             0;
-                 0,              0,       -1.93,               0,      -4.88,             0;
-                 0,          1.93,            0,               0,            0,        -4.88];
+% Aca pongo los coeficientes que yo obtuve a partir de las verificación de
+% las fórmulas del paper utilizando parámetros razonables en lugar de las
+% del paper porque ellos tienen varias inconsistencias. Aplico también el
+% factor de 5 en K_pdot que ellos determinan de forma experimental
+
+M_A = - [-9.43e-1,        0,           0,               0,            0,             0;
+                 0,         -35.9,           0,               0,            0,         1.98;
+                 0,              0,       -35.9,              0,       -1.98,             0;
+                 0,              0,            0,      -7.15e-2,           0,             0;
+                 0,              0,       -1.98,               0,      -4.92,             0;
+                 0,          1.98,            0,               0,            0,        -4.92];
 
 %% 7. MATRIZ DE MASA TOTAL
 
@@ -113,12 +118,27 @@ M = M_RB + M_A;
 % D21: [kg]
 % D22: [kg*m]
 
-Dq = - [-1.62,            0,              0,            0,            0,                  0;
-              0,    -1.31e3,              0,            0,             0,        6.32e-1;
-              0,             0,     -1.31e3,            0,    -6.32e-1,                0;
-              0,             0,              0,  -1.30e-1,              0,                0;
-              0,             0,         3.18,            0,        -112.8,                0;
-              0,        -3.18,            0,             0,              0,          -94.0];
+% Debido a las inconsistencias del paper. Aunque el método de strip no sea
+% muy exacto para el cálculo de crossflow drag, voy a utilizar los valores
+% que yo obtuve por verificación de las fórmulas del paper. Voy a aplicar
+% los factores de corrección para Y_|v|v y Z|w|w de 10. También voy a
+% aplicar los factores de corrección N_|r|r y de M_|q|q pero 10 ambos, no
+% asimétricos porque no me parece razonable que sean distintos entre sí.
+
+% También el coeficiente de drag en la dirección axial lo calculo en base
+% al coeficiente de 0.27 que determinaron de forma experimental en lugar de
+% usar el 0.11, que ellos dicen que van a usar pero al final no lo ponen en
+% el resultado.
+
+% Acá también el drag en el roll lo sacamos de la tabla al final del paper
+% que sí tiene aplicado el factor de corrección de 100 que dicen que van a
+% aplicar en base a los ensayos en el tow tank.
+Dq = - [-3.96,           0,              0,            0,            0,                  0;
+              0,    -1.32e2,              0,            0,             0,             3.10;
+              0,             0,     -1.31e3,            0,        -3.10,                 0;
+              0,             0,              0,  -1.30e-1,              0,                 0;
+              0,             0,         -4.50,            0,        -84.2,                 0;
+              0,        4.50,               0,             0,             0,          -84.2];
  % aca hay una insconsistencia en los térmimos de Yvv y Zww y entre Mqq y
  % Nrr. Los últimos dos deberían ser iguales y los primeros dos también
  % entre sí. Ahora los primeros dos los modifique para que queden iguales
@@ -143,12 +163,12 @@ Dq = - [-1.62,            0,              0,            0,            0,        
 % oun libro de Hoerner de Mecánica de los fluidos práctica.
 
 % Contribución del cuerpo
-L_body = [0,          0,          0,  0, 0,       0;
-               0, -2.86e1,          0,  0, 0,       0;
-               0,          0, -2.86e1,  0, 0,       0;
+L_body = - [0,          0,          0,  0, 0,       0;
+               0,   -22.49,          0,  0, 0,       0;
+               0,          0,   -22.49,  0, 0,       0;
                0,          0,           0,  0, 0,       0;
-               0,          0,     -4.47,  0, 0,       0;
-               0,      4.47,           0,  0, 0,       0];
+               0,          0,     -5.71,  0, 0,       0;
+               0,      5.71,           0,  0, 0,       0];
 % También el cálculo de los coeficientes de lift para las aletas dependen
 % de suposiciones de ángulos de ataque pequeño.
 

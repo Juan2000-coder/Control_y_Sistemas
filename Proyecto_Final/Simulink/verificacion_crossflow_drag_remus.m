@@ -13,7 +13,7 @@ xfin = -0.638;   % m
 %% Myring
 P.a    = 1.91e-1;  P.aoff = 1.65e-2;  P.n  = 2.00;
 P.c    = 5.41e-1;  P.th   = 4.36e-1;  P.d  = 1.91e-1;
-P.lf   = 8.28e-1;  P.l    = 1.331;
+P.lf   = 8.28e-1;  P.l    = 1.33;
 
 %% Limites de integracion (x, + hacia proa, origen en CB)
 xt  = -7.21e-1;  xt2 = -2.18e-1;
@@ -64,7 +64,7 @@ function r = myring(Xi, P)
     tail = Xi >= P.lf & Xi <= P.l;
 
     q = (Xi(nose) + P.aoff - P.a)/P.a;
-    r(nose) = 0.5*P.d*max(1 - q.^2, 0).^(1/P.n);
+    r(nose) = 0.5*P.d*(1 - q.^2).^(1/P.n);
 
     r(cyl) = 0.5*P.d;
 

@@ -857,7 +857,7 @@ Model {
       Position		      [-55, 307, 30, 383]
       ZOrder		      4
       BackgroundColor	      "orange"
-      AttributesFormatString  "(settings: %<NumberOfConverterBits>-bit converter\\nVmin: %<Vmin>, Vmax: %<Vmax>)"
+      AttributesFormatString  "(settings: %<NumberOfConverterBits>-bit converter$nVmin: %<Vmin>, Vmax: %<Vmax>)"
       LibraryVersion	      "7.0"
       SourceBlock	      "simulink_extras/Additional\nDiscrete/Idealized ADC quantizer"
       SourceType	      "IdealADC"

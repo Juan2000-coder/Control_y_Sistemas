@@ -5,7 +5,9 @@ clear; clc;
 rho = 1030;      % kg/m^3
 
 % PLACEHOLDER: altura maxima de aleta sobre el eje. Verificar con el paper.
-afin = 1.14e-1;  % m
+% Ellos dicen que usan un valor que nada que ver. Al ver el gráfico del
+% inicio del paper de ahí hay que sacar el dato que es ete de 13.1 cm
+afin = 0.131;  % m
 
 %% Myring
 P.a    = 1.91e-1;  P.aoff = 1.65e-2;  P.n  = 2.00;

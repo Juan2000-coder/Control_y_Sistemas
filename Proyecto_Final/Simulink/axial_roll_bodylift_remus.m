@@ -13,21 +13,22 @@ Cd  = 0.27;
 
 beta = 0.2510;              % Blevins, l/d = 7.0 (alpha = 0.03585, beta = alpha*l/d)
 
-a_roll = 1.172e-1;          % m, altura de aleta usada en roll (texto del paper)
+%a_roll = 1.172e-1;          % m, altura de aleta usada en roll (texto del paper). Pero parece que usan (13.1 cm la máxima)
+a_roll = 0.131;             %m
 xf  = -6.85e-1;             % m, extremo de popa seccion de aletas
 xf2 = -6.11e-1;             % m, extremo de proa seccion de aletas
 
 cyb_deg = 0.003;            % Hoerner, 6.7 <= l/d <= 10, por grado
 
 % PLACEHOLDER: centro de presion (valor del md). 0.65*l desde la proa daria xb2 - 0.65*l = -0.254
-xcp = -0.254e-1;             % m
+xcp = -0.254;             % m
 
 %% 1. Drag axial
 Xuu = -0.5*rho*Cd*Af;
 
 %% 2. Masa anadida axial y en roll
 Xud = -(4*beta*rho*pi/3)*(d/2)^3;
-Kpd = -(2/pi)*rho*a_roll^4*(xf2 - xf);   % integrando constante
+Kpd = -(2/pi)*rho*a_roll^4*(xf2 - xf);   % integrando constante porque no tenemos función de altura de aleta respecto de x
 
 %% 3. Body lift
 cyd_deg = (l/d)*cyb_deg;                 % por grado
@@ -42,7 +43,6 @@ Nuvl = -Muwl;         % N = x*Y
 fprintf('X_u|u|   = %10.4f\n', Xuu);
 fprintf('X_udot   = %10.4f\n', Xud);
 fprintf('K_pdot   = %10.5f\n', Kpd);
-fprintf('c_ydb    = %10.4f (1/rad)\n', cyd);
 fprintf('Y_uv,l = Z_uw,l = %10.4f\n', Yuvl);
 fprintf('M_uw,l   = %10.4f\n', Muwl);
 fprintf('N_uv,l   = %10.4f\n', Nuvl);

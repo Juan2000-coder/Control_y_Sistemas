@@ -36,11 +36,6 @@ M_uq_f       = -A_fin*x_fin^2;
 N_ur_f       = -A_fin*x_fin^2;
 
 %% Salida
-fprintf('AR_fin          = %10.4f\n', AR_fin);
-fprintf('AR_e            = %10.4f\n', AR_e);
-fprintf('cLalpha         = %10.4f (1/rad)\n', cLalpha);
-fprintf('A_fin           = %10.4f (kg/m)\n', A_fin);
-
 fprintf('\nFuerzas y control:\n');
 fprintf('Y_uu_delta_r    = %10.4f\n', Y_uu_delta_r);
 fprintf('Y_uv_f          = %10.4f\n', Y_uv_f);

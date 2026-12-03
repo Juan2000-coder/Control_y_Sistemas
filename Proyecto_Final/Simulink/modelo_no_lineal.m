@@ -263,12 +263,11 @@ tau_prop = [Xprop; 0; 0; Kprop; 0; 0]; % Vector de entrada del propulsor.
 
 %% 15. CONDICIONES INICIALES
 
-eta0 = zeros(6,1);
-
-nu0 = [u0; 0; 0; 0; 0; 0];
-
+eta_0       = zeros(6,1);
+nu_0        = [u0; 0; 0; 0; 0; 0];
 delta_r0  = 0;
 delta_s0 = 0;
+tau_prop_0 = tau_prop;
 
 %% 16. COMPROBACIONES BASICAS
 

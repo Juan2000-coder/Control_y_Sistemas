@@ -2,7 +2,7 @@
 % Basado en el paper de Prestero para el Remus AUV
 % Verification of a Six-Degree of Freedom Simulation Model for the
 % REMUS Autonomous Underwater Vehicle by Timothy Prestero
-
+clear; clc;
 
 %% CONVENCIONES:
 % nu  = [u v w p q r]'              - velocidad generalizada
@@ -31,9 +31,9 @@ u0           = 1.51;             % Velocidad de referencia [m/s]
 %% 3. POSICION DEL CENTRO DE GRAVEDAD
 
 % CG respecto al CB
-xg = 0;
-yg = 0;
-zg = 19.6e-3;           % [m]
+
+rg     =  [0;0;1.96e-2];  %[m]
+S_rg = skew(rg);        % S(rg)
 
 %% 4. MOMENTOS DE INERCIA
 % Estos se determinan a partir de la lista de pesos, y eso puede producir
@@ -46,24 +46,19 @@ zg = 19.6e-3;           % [m]
 % controlador.
 
 % Valores del REMUS
-Ixx = 1.77e-1;         % [kg m^2]
-Iyy = 3.45;             % [kg m^2]
-Izz = 3.45;             % [kg m^2]
-
-% Productos de inercia
-
-Ixy = 0;
-Ixz = 0;
-Iyz = 0;
+I = [1.77e-1,         0.      0;
+               0,    3.45,      0;
+               0,         0, 3.45]; %[kg m^2]
 
 %% 5. MATRIZ DE MASA DE CUERPO RIGIDO
-
-M_RB = [ m,               0,           0,           0,       m*zg,    -m*yg;
-                0,              m,           0,    -m*zg,             0,     m*xg;
-                0,               0,          m,     m*yg,      -m*xg,           0;
-                0,         -m*zg,    m*yg,         Ixx,          Ixy,        Ixz;
-           m*zg,                0,   -m*xg,        Ixy,          Iyy,        Iyz;
-          -m*yg,         m*xg,           0,        Ixz,          Iyz,        Izz ];
+M_RB = [m*eye(3), -m*S_rg;
+              m*S_rg,              I];
+% M_RB = [ m,               0,           0,           0,       m*zg,    -m*yg;
+%                 0,              m,           0,    -m*zg,             0,     m*xg;
+%                 0,               0,          m,     m*yg,      -m*xg,           0;
+%                 0,         -m*zg,    m*yg,         Ixx,          Ixy,        Ixz;
+%            m*zg,                0,   -m*xg,        Ixy,          Iyy,        Iyz;
+%           -m*yg,         m*xg,           0,        Ixz,          Iyz,        Izz ];
 
 %% 6. MATRIZ DE MASA AÑADIDA
 
@@ -100,6 +95,7 @@ M_A = - [-9.43e-1,        0,           0,               0,            0,        
 %% 7. MATRIZ DE MASA TOTAL
 
 M = M_RB + M_A;
+Minv = inv(M);
 
 %% 8. COEFICIENTES DE DRAG CUADRATICO
 % Matriz de coeficientes de arrastre cuadrático
@@ -133,10 +129,10 @@ M = M_RB + M_A;
 % Acá también el drag en el roll lo sacamos de la tabla al final del paper
 % que sí tiene aplicado el factor de corrección de 100 que dicen que van a
 % aplicar en base a los ensayos en el tow tank.
-Dq = - [-3.96,           0,              0,            0,            0,                  0;
-              0,    -1.32e2,              0,            0,             0,             3.10;
-              0,             0,     -1.31e3,            0,        -3.10,                 0;
-              0,             0,              0,  -1.30e-1,              0,                 0;
+Dq = - [-3.92,           0,              0,            0,            0,                  0;
+              0,    -1.31e3,              0,            0,             0,             3.10;
+              0,             0,     -1.32e3,            0,        -3.10,                 0;
+              0,             0,              0,  -1.32e-1,              0,                 0;
               0,             0,         -4.50,            0,        -84.2,                 0;
               0,        4.50,               0,             0,             0,          -84.2];
  % aca hay una insconsistencia en los térmimos de Yvv y Zww y entre Mqq y
@@ -148,6 +144,18 @@ Dq = - [-3.96,           0,              0,            0,            0,         
  % dan fórmulas para eso en el paper de HRC-AUV. Las podríamos ver para
  % poner luego esas matrices que faltan acá. Sobre todo para tener una
  % representación del drag a velocidades bajas.
+ 
+ % El \nu^T*D(\nu)*\nu es definido positivo, lo que garantiza que la matriz
+ % Dq está bien definida dado que siempre disipa energía. Se puede
+ % determinar fácil dado que los términos cruzados de la matriz son
+ % pequeños en comparación con los de la diagonal principal. Y acá D(\nu)
+ % es Dq*diag(|\nu_i|).
+ 
+ % La matriz de coeficientes de Drag lineal no la defino todavía porque en
+ % el paper de Prestero no la definen, pero pienso que podría definir una
+ % matriz de coeficientes de drag lineal para velocidades bajas.
+ Dl = eye(6);
+ 
 
 %% 9. MATRICES DE COEFICIENTES DE LIFT
 % L11: [kg/m]
@@ -160,25 +168,42 @@ Dq = - [-3.96,           0,              0,            0,            0,         
 % valor de los coeficientes calculados dejaría de tener validez para
 % ángulos de ataque grandes (dados por la relación v/u y w/u). Las fórmulas
 % tanto para la fuerza como para los momentos son empíricas provenientes de
-% oun libro de Hoerner de Mecánica de los fluidos práctica.
+% oun libro de Hoerner de Mecánica de los fluidos práctica. Incluso los
+% momentos de lift que se producen consideran que el efecto del campo de
+% presiones alrededor del hull se puede sintetizar en una sola fuerza
+% aplicada en el centro de presión, cuya posición se determina a través de
+% fórmulas empíricas.
+% Las simplificaciones de ángulo pequeño son aproximaciones geométricas
+% mientras que también existen suposiciones emíricas acerca del
+% comportamiento hidrodinámico del vehículo, que se aproxima como lineal y
+% se determina el coeficientye también a través de fórmulas emíricas.
 
 % Contribución del cuerpo
-L_body = - [0,          0,          0,  0, 0,       0;
-               0,   -22.49,          0,  0, 0,       0;
-               0,          0,   -22.49,  0, 0,       0;
-               0,          0,           0,  0, 0,       0;
-               0,          0,     -5.71,  0, 0,       0;
-               0,      5.71,           0,  0, 0,       0];
+L_body = - [0,          0,          0,   0, 0,       0;
+                 0,   -22.49,          0,   0, 0,       0;
+                 0,          0,   -22.49,   0, 0,       0;
+                 0,          0,           0,  0, 0,       0;
+                 0,          0,     -5.71,   0, 0,       0;
+                 0,      5.71,           0,  0, 0,       0];
 % También el cálculo de los coeficientes de lift para las aletas dependen
 % de suposiciones de ángulos de ataque pequeño.
 
 % Contribución de las aletas
-L_fin = [0,     0,       0, 0,       0,      0;
-            0, -9.64,     0, 0,       0,  6.15;
-            0,     0, -9.64, 0, -6.15,       0;
-            0,     0,       0, 0,      0,       0;
-            0,     0, -6.15,  0, -3.93,       0;
-            0,  6.15,     0,  0,       0, -3.93];
+% En la contribución de las aletas se hacen suposiciones de ángulo pequeño
+% para las velocidades de las aletas y así determinar los ángulos de ataque
+% efectivo de las aletas. Por otro lado se hacen suposiciones de linealidad
+% del comportamiento hidrodonámico de las aletas alrededor de un ángulo de
+% ataque cero. Además no se considera la variación de los coeficientes de
+% lift con el Reynolds. Los valores que ponen los de prestero en su paper
+% no coinciden con los resultados que arrojan las fórmulas. Acá pongo los
+% resultados que arrojan las fórmulas.
+
+L_fin =- [0,        0,        0, 0,        0,       0;
+             0, -21.34,        0, 0,        0,  13.61;
+             0,        0, -21.34, 0, -13.61,       0;
+             0,        0,        0,  0,        0,       0;
+             0,        0, -13.61,  0,  -8.69,       0;
+             0,  13.61,        0,  0,        0, -8.69];
 
 %% 10. MATRIZ DE LIFT TOTAL
 
@@ -193,12 +218,20 @@ L = L_body + L_fin;
 % delta_r:  timon de direccion (rudders)
 % delta_s: planos de profundidad (sterns)
 
-B_fins = [    0,          0;
-              9.64,          0;
-                  0,     -9.64;
-                  0,           0;
-                  0,     -6.15;
-             -6.15,          0];
+% Un ángulo de rudder positivo inclina la flecha que va de la parte de
+% atras al frente del rudder hacia el primer cuadrante del plano XY (ose en
+% donde ambas coordenadas son +). Es decir que los trata de poner hacia la
+% derecha del plano vertical medio del AUV cuando se mira de atrás.
+
+% Un ángulo de stern positivo inclina la flecha que va de la parte trasera
+% al frente del stern hacia el cuadrante donde es X>0 y Z<0. Es decir que
+% los trata de levantar respecto del plano horizontal medio del AUV.
+B_fins = [      0,            0;
+              21.34,            0;
+                    0,     -21.34;
+                    0,            0;
+                    0,     -13.61;
+             -13.61,           0];
 
 %% 13. LIMITES DE DEFLEXION
 
@@ -223,9 +256,9 @@ delta_max = deg2rad(13.6);
 % que el torque hidrostático que se produce por la desviación en roll
 % compensa el torque de la hélice y de ahí sale Kprop.
 
-Xprop     = 3.86;          %  [N]
-Kprop     = 5.43e-1;     %  [N.m]
-nprop     = 1500;         %  [rpm]
+Xprop      = 9.06;          %  [N]
+Kprop     = 5.41e-1;     %  [N.m]
+nprop      = 1500;         %  [rpm]
 tau_prop = [Xprop; 0; 0; Kprop; 0; 0]; % Vector de entrada del propulsor.
 
 %% 15. CONDICIONES INICIALES
@@ -239,9 +272,47 @@ delta_s0 = 0;
 
 %% 16. COMPROBACIONES BASICAS
 
-assert(isequal(size(M), [6 6]));
-assert(isequal(size(L), [6 6]));
-assert(isequal(size(B_fins), [6 2]));
+assert(isPositiveDefinite(M), "M no es definida positiva");
+assert(isPositiveDefinite(M_A), "MA no es definida positiva");
 
 % M debe ser simetrica para la formulacion general de Coriolis.
-assert(norm(M-M.', 'fro') < 1e-10);
+% También para MA. Esto está en el paper de Fossen. La positividad de la
+% matriz D es para garantizar sus características de disipación de energía,
+% no se puede determinar a priori dado que depende de la velocidad
+% generalizada, pero se puede determinar de forma analítica. Es una de las
+% condiciones que necesita Fossen en el paper para definir el control PD
+% por realimentación completa de estados para regular la posición y
+% orientación y garantizar estabilidad. Nosotros además tenemos la matriz
+% de Lift que no considera Fossen en su paper. Y tampoco nos interesa
+% regular todas las variables de forma simultánea ni podemos dado que la
+% acción que tienen las superficies de control sobre la orientación y
+% posición del AUV están acopladas no son independientes. Por eso un
+% esquema de control en cascada es bueno. De otro modo se tiene competencia
+% entre por ejemplo, regular el ángulo de pitch a 0 a la vez que cambiar la
+% altura del AUV.
+
+%% Booleanos para la simulación.
+use_Dl  = 0;
+use_Dq = 1;
+use_L_body = 1;
+use_L_fin = 1;
+
+%% Funciones
+function resultado = isPositiveDefinite(A)
+    % Verifica que sea una matriz cuadrada y simétrica (o hermítica)
+    if ~ismatrix(A) || size(A, 1) ~= size(A, 2) || ~ishermitian(A)
+        resultado = false;
+        return;
+    end
+    
+    % Intenta la factorización de Cholesky
+    [~, flag] = chol(A);
+    resultado = (flag == 0);
+end
+function S = skew(x)
+
+S = [  0,   -x(3),  x(2);
+     x(3),      0, -x(1);
+    -x(2),   x(1),    0];
+
+end

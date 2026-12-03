@@ -36,7 +36,7 @@ $$R^{-1}=R^T$$
 Dadas esas condiciones, los elementos del grupo tienen solamente 3 componentes libres. El grupo es **curvo, continuo y suave (es una variedad diferenciable)**. El espacio tangente en la identidad del grupo define un **Álgebra de Lie** $so(3)$ (en minúscula). Es importante dado que de acá se relaciona la velocidad angular $\omega$.
 
 <p align="center">
-  <img src="./imagenes/Diagrama_SO3.png" alt="Descripción" width="300">
+  <img src="../imagenes/Diagrama_SO3.png" alt="Descripción" width="300">
 </p>
 
 ### Álgebra de Lie
@@ -45,13 +45,13 @@ Es simplemente el conjunto de las matrices anti-simétricas (en inglés skew-sym
 $$\mathfrak{so}(3) =SS(3) = \{ S \mid S^T = -S \}$$
 
 Cada matriz de este espacio se puede formar a partir de las componentes de un vector $\omega\,\epsilon\,\R^3$ como:
-$$ S(\omega) = \begin{pmatrix} 0 & -\omega_z & \omega_y $ \omega_z & 0 & -\omega_x $ -\omega_y & \omega_x & 0 \end{pmatrix}$$
+$$ S(\omega) = \begin{pmatrix} 0 & -\omega_z & \omega_y \\ \omega_z & 0 & -\omega_x \\ -\omega_y & \omega_x & 0 \end{pmatrix}$$
 
 *Se entiende que ese vector $\omega$ representa la velocidad angular instantánea.*
 
 > Una regla mnemotécnica para armar la misma a partir de las componentes de un vector es fijarse en los elementos debajo de la diágonal principal. Tratas de imaginarte un sistema de referencia dextrogiro que tiene origen en el elemento $ i=3\, ,j=1$, entonces el eje $X$ queda en la dirección de la fila 3 desde izq. a der. El eje $Z$ a lo largo de la columna 1 de abajo hacia arriba y por lo tanto el eje $Y$ se mete en el papel (por eso aparece con signo menos -).
 > <p align="center">
->  <img src="./imagenes/Diagrama_skew_matrix.png" alt="Descripción" width="200">
+>  <img src="../imagenes/Diagrama_skew_matrix.png" alt="Descripción" width="200">
 ></p>
 
 
@@ -211,9 +211,9 @@ $$
 \end{equation}$$
 >### Doble producto vectorial
 >---
->$$[\hat{n}]_\times^2 = \begin{pmatrix} 0 & -n_z & n_y $ n_z & 0 & -n_x $ -n_y & n_x & 0 \end{pmatrix} \begin{pmatrix} 0 & -n_z & n_y $ n_z & 0 & -n_x $ -n_y & n_x & 0 \end{pmatrix} =  \begin{pmatrix} -n_z^2 - n_y^2 & n_x n_y & n_x n_z $ n_x n_y & -n_z^2 - n_x^2 & n_y n_z $ n_x n_z & n_y n_z & -n_y^2 - n_x^2 \end{pmatrix}$$
+>$$[\hat{n}]_\times^2 = \begin{pmatrix} 0 & -n_z & n_y \\ n_z & 0 & -n_x \\ -n_y & n_x & 0 \end{pmatrix} \begin{pmatrix} 0 & -n_z & n_y \\ n_z & 0 & -n_x \\ -n_y & n_x & 0 \end{pmatrix} =  \begin{pmatrix} -n_z^2 - n_y^2 & n_x n_y & n_x n_z \\ n_x n_y & -n_z^2 - n_x^2 & n_y n_z \\ n_x n_z & n_y n_z & -n_y^2 - n_x^2 \end{pmatrix}$$
 >Como $\hat{n}$ es un vector unitario, se cumple que $n_x^2 + n_y^2 + n_z^2 = 1$. Sustituyendo los términos de la diagonal (ej. $-n_z^2 - n_y^2 = n_x^2 - 1$):
->$$[\hat{n}]_\times^2 = \begin{pmatrix} n_x^2 - 1 & n_x n_y & n_x n_z $ n_x n_y & n_y^2 - 1 & n_y n_z $ n_x n_z & n_y n_z & n_z^2 - 1 \end{pmatrix} =  \hat{n} \cdot \hat{n}^T - I$$
+>$$[\hat{n}]_\times^2 = \begin{pmatrix} n_x^2 - 1 & n_x n_y & n_x n_z \\ n_x n_y & n_y^2 - 1 & n_y n_z \\ n_x n_z & n_y n_z & n_z^2 - 1 \end{pmatrix} =  \hat{n} \cdot \hat{n}^T - I$$
 >A partir de la relación anterior es que se obtiene la fórmula de Rodrigues desde la exponencial $e^{[\omega]_\times\cdot t}$ dado que hace que sea $[\hat{n}]_\times^3 = -[\hat{n}]_\times$ y así sucesivamente. Esta relación del producto doble de matrices de producto vectorial se puede obtener a partir de la [identidad del producto exterior](#identidad-del-producto-exterior). La deducción consiste en desarrollar el producto vectorial doble $\hat{n}\times(\hat{n}\times c)$, donde $c$ es un vector arbitrario. La propiedad del producto exterior se aplica sobre el primer término (el positivo), luego se agrupa sacando factor común dicho vector arbitrario. Esto es análogo a lo que se aplica cuando se tiene el integrando para los [tensores de inercia](#relación-de-tensores), salvo que acá, como $\hat{n}$ es unitario el resultado del término $\hat{n}^2I$ es igual $I$.
 > ### Deducción geométrica de la fórmula de Rodrigues
 > ---
@@ -243,7 +243,7 @@ $$
 > $$\vec{v}_{\text{rot},\perp} = \cos(\theta)\vec{v}_\perp + \sin(\theta) \vec{w}$$
 > 
 > <p align="center">
->   <img src="./imagenes/Deduccion_Rodrigues.png" alt="Descripción" width="300">
+>   <img src="../imagenes/Deduccion_Rodrigues.png" alt="Descripción" width="300">
 > </p>
 > 
 > Sustituyendo las expresiones previas:
@@ -312,7 +312,7 @@ Cumple con las condiciones indicadas acerca de los grupos. Es decir, que es cerr
 ---
 Si el conjunto fuera completamente libre sería de dimensión 8 (dos componentes de cada uno de los 4 números complejos de la matriz). Sin embargo las restricciones indicadas dejan el grupo solamente en 3 dimensiones y los elementos del grupo son de la forma.
 
-$$\boxed{U = \begin{pmatrix} a & b $ -\bar{b} & \bar{a} \end{pmatrix} \quad \text{con } a,b \in \mathbb{C}, \quad \vert{}a\vert{}^2 + \vert{}b\vert{}^2 = 1}$$
+$$\boxed{U = \begin{pmatrix} a & b \\ -\bar{b} & \bar{a} \end{pmatrix} \quad \text{con } a,b \in \mathbb{C}, \quad \vert{}a\vert{}^2 + \vert{}b\vert{}^2 = 1}$$
 
 Estos elementos corresponden a los puntos de la esfera de radio unitario $S^3$ embedida en $\R^4$ (que corresponde a los cuatro números reales que parametrizan los dos números complejos $a$ y $b$).
 > La dimensión de la esfera viene dada por el número de parámetros reales libres. En este caso son las dos componentes de un complejo + una componente del otro, dado que la restricción de norma acota la otra componente.
@@ -367,13 +367,13 @@ Expresado de forma compacta utilizando el producto escalar ($\cdot$) y el produc
 $$c = a \otimes b = [\eta_a \eta_b - \mathbf{a} \cdot \mathbf{b}, \eta_a \mathbf{b} + \eta_b \mathbf{a} + \mathbf{a} \times \mathbf{b}]$$
 
 Que se expresa de forma matricial de la siguiente manera:
-$$\begin{bmatrix} \eta_c $ c_x $ c_y $ c_z \end{bmatrix} = \begin{bmatrix} \eta_a & -a_x & -a_y & -a_z $ a_x & \eta_a & -a_z & a_y $ a_y & a_z & \eta_a & -a_x $ a_z & -a_y & a_x & \eta_a \end{bmatrix} \begin{bmatrix} \eta_b $ b_x $ b_y $ b_z \end{bmatrix}$$
+$$\begin{bmatrix} \eta_c \\ c_x \\ c_y \\ c_z \end{bmatrix} = \begin{bmatrix} \eta_a & -a_x & -a_y & -a_z \\ a_x & \eta_a & -a_z & a_y \\ a_y & a_z & \eta_a & -a_x \\ a_z & -a_y & a_x & \eta_a \end{bmatrix} \begin{bmatrix} \eta_b \\ b_x \\ b_y \\ b_z \end{bmatrix}$$
 
 En donde se utilizó la matriz $S(\mathbf{a})$ o $[\mathbf{a}]_\times$ para expresar el producto vectorial.
 
 $$
 \begin{equation}
-  \boxed{\mathbf{a}\otimes\mathbf{b} = \begin{bmatrix} \eta_a & -\mathbf{a}^T $ \mathbf{a} & \eta_a \mathbf{I}_3 + [\mathbf{a}]_\times \end{bmatrix} \begin{bmatrix} \eta_b $ \mathbf{b} \end{bmatrix}}
+  \boxed{\mathbf{a}\otimes\mathbf{b} = \begin{bmatrix} \eta_a & -\mathbf{a}^T \\ \mathbf{a} & \eta_a \mathbf{I}_3 + [\mathbf{a}]_\times \end{bmatrix} \begin{bmatrix} \eta_b \\ \mathbf{b} \end{bmatrix}}
 \end{equation}
 $$
 > Donde, el elemento $(2,2)$ en esta forma agregada se sintetiza en la siguiente notación
@@ -456,15 +456,15 @@ $$
 La fórmula en $(7)$ se puede también obtener de la siguiente forma.
 Para rotar un vector tridimensional $\vec{v}$, este se expresa como un cuaternión puro $v = [0, \vec{v}]$. La operación de rotación está dada por el producto de cuaterniones $q \otimes v \otimes q^*$, donde $q = [\eta, \vec{\epsilon}]$ es el cuaternión unitario asociado a la rotación.
 
-$$q \otimes v = \begin{bmatrix} \eta & -\vec{\epsilon}^T $ \vec{\epsilon} & \eta \mathbf{I} + [\vec{\epsilon}]_\times \end{bmatrix} \begin{bmatrix} 0 $ \vec{v} \end{bmatrix} = \begin{bmatrix} -\vec{\epsilon} \cdot \vec{v} $ \eta\vec{v} + \vec{\epsilon} \times \vec{v} \end{bmatrix}$$
+$$q \otimes v = \begin{bmatrix} \eta & -\vec{\epsilon}^T \\ \vec{\epsilon} & \eta \mathbf{I} + [\vec{\epsilon}]_\times \end{bmatrix} \begin{bmatrix} 0 \\ \vec{v} \end{bmatrix} = \begin{bmatrix} -\vec{\epsilon} \cdot \vec{v} \\ \eta\vec{v} + \vec{\epsilon} \times \vec{v} \end{bmatrix}$$
 
 Multiplicando el resultado anterior por el cuaternión conjugado $q^* = [\eta, -\vec{\epsilon}]$ en forma matricial por derecha:
 
-$$q \otimes v \otimes q^* = \begin{bmatrix} -\vec{\epsilon} \cdot \vec{v} & -(\eta\vec{v} + \vec{\epsilon} \times \vec{v})^T $ \eta\vec{v} + \vec{\epsilon} \times \vec{v} & -(\vec{\epsilon} \cdot \vec{v})\mathbf{I} + [\eta\vec{v} + \vec{\epsilon} \times \vec{v}]_\times \end{bmatrix} \begin{bmatrix} \eta $ -\vec{\epsilon} \end{bmatrix}$$
+$$q \otimes v \otimes q^* = \begin{bmatrix} -\vec{\epsilon} \cdot \vec{v} & -(\eta\vec{v} + \vec{\epsilon} \times \vec{v})^T \\ \eta\vec{v} + \vec{\epsilon} \times \vec{v} & -(\vec{\epsilon} \cdot \vec{v})\mathbf{I} + [\eta\vec{v} + \vec{\epsilon} \times \vec{v}]_\times \end{bmatrix} \begin{bmatrix} \eta \\ -\vec{\epsilon} \end{bmatrix}$$
 
 Desarrollando los términos para la parte real (primer elemento) y la parte vectorial (segundo elemento):
 
-$$= \begin{bmatrix} -\eta(\vec{\epsilon} \cdot \vec{v}) + (\eta\vec{v} + \vec{\epsilon} \times \vec{v})^T \cdot \vec{\epsilon} $ \eta(\eta\vec{v} + \vec{\epsilon} \times \vec{v}) + (\vec{\epsilon} \cdot \vec{v})\vec{\epsilon} - [\eta\vec{v} + \vec{\epsilon} \times \vec{v}]_\times \vec{\epsilon} \end{bmatrix}$$
+$$= \begin{bmatrix} -\eta(\vec{\epsilon} \cdot \vec{v}) + (\eta\vec{v} + \vec{\epsilon} \times \vec{v})^T \cdot \vec{\epsilon} \\ \eta(\eta\vec{v} + \vec{\epsilon} \times \vec{v}) + (\vec{\epsilon} \cdot \vec{v})\vec{\epsilon} - [\eta\vec{v} + \vec{\epsilon} \times \vec{v}]_\times \vec{\epsilon} \end{bmatrix}$$
 
 Dado que $(\vec{\epsilon} \times \vec{v}) \cdot \vec{\epsilon} = 0$ y hay una suma de términos opuestos, la parte real se anula, resultando en un cuaternión puro cuya parte imaginaria es:
 
@@ -527,7 +527,7 @@ Además de las matrices de rotación y de los cuaterniones, otra convención uti
 $$\boxed{\textbf{roll} (\phi) \quad \textbf{pitch} (\theta)\quad \textbf{yaw} (\psi)}$$
 
 <p align="center">
-  <img src="./imagenes/RPY.svg" alt="Descripción" width="500">
+  <img src="../imagenes/RPY.svg" alt="Descripción" width="500">
 </p>
 
 Se utilizan rotaciones intrínsecas, es decir, que las rotaciones sobre los ejes indicados se van aplicando sucesivamente sobre los sistemas rotados. Es decir, rotamos respecto del eje Z en el marco base, después respecto al eje Y del sistema obtenido en la rotación anterior y finalmente sobre el eje X del sistema obtenido de la rotación anterior. Si establecemos la analogía con lo que vimos para los robots serie en Robótica I, el eje de la primera articulación es la de ***yaw ($\psi$)***, la que sigue es la de ***pitch ($\theta$)*** y la última es la de ***roll ($\phi$)***. Luego, la matriz de rotación total se obtiene como:
@@ -582,7 +582,7 @@ $$R_1 \cdot R_2 \cdot R_1^{-1} \cdot R_1 \cdot v = R_1 \cdot R_2 \cdot v$$
 > A continuación hacemos una justificación del concepto de Gimbal Lock, que ocurre cuando se utilizan los **Ángulos de Euler** para representar orientaciones del cuerpo. Para la demostración hacemos un análisis de la velocidad ángular y cómo se relaciona con las tasas de los Ángulos de Euler
 
 La velocidad angular que se proyecta en los ejes del *body frame* es:
-$${}^B \vec{\omega} = \begin{bmatrix}p$ q$ r\end{bmatrix}$$
+$${}^B \vec{\omega} = \begin{bmatrix}p\\ q\\ r\end{bmatrix}$$
 
 Nuestro objetivo es relacionar ese vector con las tasas instantáneas de los ángulos de Euler $\dot{\phi}, \dot{\theta}, \dot{\psi}$ cuando el cuerpo está en una orientación dada por $R(\psi, \theta, \phi)$. Para eso debemos componerlas sumando, lo que se puede dado que son tasas instantáneas en lugar de rotaciones finitas.
 
@@ -599,13 +599,13 @@ $$R(\psi, \theta, \phi)^T = R(x, \phi)^T \cdot R(y, \theta)^T \cdot R(z, \psi)^T
 Expresamos los vectores de rotación en sus marcos de referencia correspondientes:
 
 > **Velocidad de *Roll***
-> $${}^B \dot{\mathbf{roll}} = {}^B \dot{\vec{\phi}} = \begin{bmatrix} \dot{\phi} $ 0 $ 0 \end{bmatrix}$$
+> $${}^B \dot{\mathbf{roll}} = {}^B \dot{\vec{\phi}} = \begin{bmatrix} \dot{\phi} \\ 0 \\ 0 \end{bmatrix}$$
 >
 > **Velocidad de *Pitch***
-> $${}^{2} \dot{\mathbf{pitch}} = {}^{2} \dot{\vec{\theta}} =\begin{bmatrix} 0 $ \dot{\theta} $ 0 \end{bmatrix}$$
+> $${}^{2} \dot{\mathbf{pitch}} = {}^{2} \dot{\vec{\theta}} =\begin{bmatrix} 0 \\ \dot{\theta} \\ 0 \end{bmatrix}$$
 >
 > **Velocidad de *Yaw***
-> $${}^{1} \dot{\mathbf{yaw}} = {}^{1} \dot{\vec{\psi}} =\begin{bmatrix} 0 $ 0 $ \dot{\psi} \end{bmatrix}$$
+> $${}^{1} \dot{\mathbf{yaw}} = {}^{1} \dot{\vec{\psi}} =\begin{bmatrix} 0 \\ 0 \\ \dot{\psi} \end{bmatrix}$$
 
 Para llevar estas velocidades al marco de referencia $S_I$ debemos aplicar las rotaciones correspondientes:
 
@@ -632,34 +632,34 @@ $$\boxed{{}^B \vec{\omega} = {}^B \dot{\vec{\phi}}  + R(x, \phi)^T \cdot {}^{2} 
 
 Lo expresamos de forma desarrollada expandiendo las matrices de rotación:
 
-$${}^B \vec{\omega} =  \begin{bmatrix} 1 & 0 & 0 $ 0 & \cos\phi & \sin\phi $ 0 & -\sin\phi & \cos\phi \end{bmatrix} \begin{bmatrix} \cos\theta & 0 & -\sin\theta $ 0 & 1 & 0 $ \sin\theta & 0 & \cos\theta \end{bmatrix} \begin{bmatrix} 0 $ 0 $ \dot{\psi} \end{bmatrix} + \begin{bmatrix} 1 & 0 & 0 $ 0 & \cos\phi & \sin\phi $ 0 & -\sin\phi & \cos\phi \end{bmatrix} \begin{bmatrix} 0 $ \dot{\theta} $ 0 \end{bmatrix} + \begin{bmatrix} \dot{\phi} $ 0 $ 0 \end{bmatrix}$$
+$${}^B \vec{\omega} =  \begin{bmatrix} 1 & 0 & 0 \\ 0 & \cos\phi & \sin\phi \\ 0 & -\sin\phi & \cos\phi \end{bmatrix} \begin{bmatrix} \cos\theta & 0 & -\sin\theta \\ 0 & 1 & 0 \\ \sin\theta & 0 & \cos\theta \end{bmatrix} \begin{bmatrix} 0 \\ 0 \\ \dot{\psi} \end{bmatrix} + \begin{bmatrix} 1 & 0 & 0 \\ 0 & \cos\phi & \sin\phi \\ 0 & -\sin\phi & \cos\phi \end{bmatrix} \begin{bmatrix} 0 \\ \dot{\theta} \\ 0 \end{bmatrix} + \begin{bmatrix} \dot{\phi} \\ 0 \\ 0 \end{bmatrix}$$
 
-$$ {}^B \vec{\omega}  = \dot{\psi} \begin{bmatrix} 1 & 0 & 0 $ 0 & \cos\phi & \sin\phi $ 0 & -\sin\phi & \cos\phi \end{bmatrix} \begin{bmatrix} -\sin\theta $ 0 $ \cos\theta \end{bmatrix} + \dot{\theta} \begin{bmatrix} 0 $ \cos\phi $ -\sin\phi \end{bmatrix} + \dot{\phi} \begin{bmatrix} 1 $ 0 $ 0 \end{bmatrix}$$
+$$ {}^B \vec{\omega}  = \dot{\psi} \begin{bmatrix} 1 & 0 & 0 \\ 0 & \cos\phi & \sin\phi \\ 0 & -\sin\phi & \cos\phi \end{bmatrix} \begin{bmatrix} -\sin\theta \\ 0 \\ \cos\theta \end{bmatrix} + \dot{\theta} \begin{bmatrix} 0 \\ \cos\phi \\ -\sin\phi \end{bmatrix} + \dot{\phi} \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix}$$
 
-$${}^B \vec{\omega} = \dot{\psi} \begin{bmatrix} -\sin\theta $ \cos\theta\sin\phi $ \cos\theta\cos\phi \end{bmatrix} + \dot{\theta} \begin{bmatrix} 0 $ \cos\phi $ -\sin\phi \end{bmatrix} + \dot{\phi} \begin{bmatrix} 1 $ 0 $ 0 \end{bmatrix}$$
+$${}^B \vec{\omega} = \dot{\psi} \begin{bmatrix} -\sin\theta \\ \cos\theta\sin\phi \\ \cos\theta\cos\phi \end{bmatrix} + \dot{\theta} \begin{bmatrix} 0 \\ \cos\phi \\ -\sin\phi \end{bmatrix} + \dot{\phi} \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix}$$
 
 Agrupando los términos en una única representación matricial que mapea las tasas $\dot{\phi}, \dot{\theta}, \dot{\psi}$ con la velocidad angular en el *body frame*:
 
 $$
 \begin{equation}
-\boxed{{}^B \vec{\omega}  = \begin{bmatrix} 1 & 0 & -\sin\theta $ 0 & \cos\phi & \cos\theta\sin\phi $ 0 & -\sin\phi & \cos\theta\cos\phi \end{bmatrix} \begin{bmatrix} \dot{\phi} $ \dot{\theta} $ \dot{\psi} \end{bmatrix} = M(\theta, \phi)\cdot \begin{bmatrix} \dot{\phi} $ \dot{\theta} $ \dot{\psi} \end{bmatrix}}
+\boxed{{}^B \vec{\omega}  = \begin{bmatrix} 1 & 0 & -\sin\theta \\ 0 & \cos\phi & \cos\theta\sin\phi \\ 0 & -\sin\phi & \cos\theta\cos\phi \end{bmatrix} \begin{bmatrix} \dot{\phi} \\ \dot{\theta} \\ \dot{\psi} \end{bmatrix} = M(\theta, \phi)\cdot \begin{bmatrix} \dot{\phi} \\ \dot{\theta} \\ \dot{\psi} \end{bmatrix}}
 \end{equation}
 $$
 
 > Notar que $M(\phi,\theta)$ no depende del ángulo de yaw $\psi$
 
 Lo que queremos determinar son las tasas $\dot{\phi}, \dot{\theta}, \dot{\psi}$ a partir del vector de velocidad angular y no al revés, dado que es lo que podemos medir directamente con un sensor. Para eso usamos la inversa de $M(\phi, \theta)$:
-$$ \begin{bmatrix} \dot{\phi} $ \dot{\theta} $ \dot{\psi} \end{bmatrix} = M (\theta, \phi)^{-1}\cdot {}^B \vec{\omega}$$
+$$ \begin{bmatrix} \dot{\phi} \\ \dot{\theta} \\ \dot{\psi} \end{bmatrix} = M (\theta, \phi)^{-1}\cdot {}^B \vec{\omega}$$
 
 Se puede determinar que la matriz inversa está dada por.
 
-$$\boxed{M(\phi, \theta)^{-1} = \begin{bmatrix} 1 & \sin\phi\tan\theta & \cos\phi\tan\theta $ 0 & \cos\phi & -\sin\phi $ 0 & \frac{\sin\phi}{\cos\theta} & \frac{\cos\phi}{\cos\theta} \end{bmatrix}}$$
+$$\boxed{M(\phi, \theta)^{-1} = \begin{bmatrix} 1 & \sin\phi\tan\theta & \cos\phi\tan\theta \\ 0 & \cos\phi & -\sin\phi \\ 0 & \frac{\sin\phi}{\cos\theta} & \frac{\cos\phi}{\cos\theta} \end{bmatrix}}$$
 
 De acá se desprende que debe ser $\boxed{\theta \neq (2k+1)\frac{\pi}{2}\quad k\, \epsilon\, \Z}$ para que exista inversa. De otro modo hay movimientos instantáneos que no se pueden representar de forma univoca utilizando la convención de los ángulos de Euler; se tiene una singularidad, o se pierde un grado de libertad dado que en esas orientaciones los ejes de roll y de yaw quedan alineados y producen el mismo efecto (redundancia)
 
 ---
 > A continuación se comprueba la inevrsa mediante multiplcación:
-> $$M^{-1} \cdot M = \begin{bmatrix} 1 & \sin\phi\tan\theta & \cos\phi\tan\theta $ 0 & \cos\phi & -\sin\phi $ 0 & \frac{\sin\phi}{\cos\theta} & \frac{\cos\phi}{\cos\theta} \end{bmatrix} \begin{bmatrix} 1 & 0 & -\sin\theta $ 0 & \cos\phi & \cos\theta\sin\phi $ 0 & -\sin\phi & \cos\theta\cos\phi \end{bmatrix}$$
+> $$M^{-1} \cdot M = \begin{bmatrix} 1 & \sin\phi\tan\theta & \cos\phi\tan\theta \\ 0 & \cos\phi & -\sin\phi \\ 0 & \frac{\sin\phi}{\cos\theta} & \frac{\cos\phi}{\cos\theta} \end{bmatrix} \begin{bmatrix} 1 & 0 & -\sin\theta \\ 0 & \cos\phi & \cos\theta\sin\phi \\ 0 & -\sin\phi & \cos\theta\cos\phi \end{bmatrix}$$
 > *   **Fila 1, Columna 1:**
 >   $$(1)(1) + (\sin\phi\tan\theta)(0) + (\cos\phi\tan\theta)(0) = 1$$
 > *   **Fila 1, Columna 2:**
@@ -687,16 +687,16 @@ La pregunta que desencadena esta demostración es
 > **Dada una orientación del cuerpo ¿Es posible determinar una sola combinación de ángulos $\psi,\theta,\phi$ que la represente?**\
 La respuesa es NO, en general es posible determinar exactamente dos combinaciones para cada orientación posible, y en los casos de singularidad (cuando se produce el Gimbal Lock) hay infinitas combinaciones.\
 Para demostrarlo, primero obtenemos la matriz de la transformación a partir de los ángulos de Euler:
-$$R = R(z, \psi) \cdot R(y, \theta) \cdot R(x, \phi) =  \begin{bmatrix} c\psi c\theta & c\psi s\theta s\phi - s\psi c\phi & c\psi s\theta c\phi + s\psi s\phi $ s\psi c\theta & s\psi s\theta s\phi + c\psi c\phi & s\psi s\theta c\phi - c\psi s\phi $ -s\theta & c\theta s\phi & c\theta c\phi \end{bmatrix}$$
+$$R = R(z, \psi) \cdot R(y, \theta) \cdot R(x, \phi) =  \begin{bmatrix} c\psi c\theta & c\psi s\theta s\phi - s\psi c\phi & c\psi s\theta c\phi + s\psi s\phi \\ s\psi c\theta & s\psi s\theta s\phi + c\psi c\phi & s\psi s\theta c\phi - c\psi s\phi \\ -s\theta & c\theta s\phi & c\theta c\phi \end{bmatrix}$$
 > De acá se puede obtener la solución siempre que $\theta \neq (2k+1)\frac{\pi}{2}$:
-$$\theta = \sin^{-1}(-R_{31}) $
-\phi = \tan^{-1}(R_{32}, R_{33})$
+$$\theta = \sin^{-1}(-R_{31}) \\
+\phi = \tan^{-1}(R_{32}, R_{33})\\
 \psi = \tan^{-1}(R_{21}, R_{11})$$
 >Y la solución alternativa es:
->$$\theta' = \pi - \theta $ \phi' = \phi + \pi $ \psi' = \psi + \pi$$
+>$$\theta' = \pi - \theta \\ \phi' = \phi + \pi \\ \psi' = \psi + \pi$$
 Como vemos en $R$, $c\theta$ aparece solamente en la primera columna y en la última fila (salvo en $R_{31}$), en el resto de la matriz aparece $s\theta$. Donde aparece como coseno, se multiplica por el coseno o seno de $\phi$ o $\psi$. Luego, en la solución alternativa, donde el coseno de $\theta$ cambia de signo, al estar $\phi$ y $\psi$ sumando $\pi$ (también cambian de signo) no hay cambio neto de signo. En los lugares donde aparece como seno, los senos o cosenos de $\phi$ o $\psi$ están multiplicados entre sí, y como ambos cambian de signo también en esas celdas, el cambio neto de signo es nulo. Luego la matriz $R$ es la misma. \
 Cuando  $\theta = \frac{\pi}{2}$ ($s\theta = 1$, $c\theta = 0$), la matriz se reduce a:
-$$R\left(\psi, \frac{\pi}{2}, \phi\right) = \begin{bmatrix} 0 & c\psi s\phi - s\psi c\phi & c\psi c\phi + s\psi s\phi $ 0 & s\psi s\phi + c\psi c\phi & s\psi c\phi - c\psi s\phi $ -1 & 0 & 0 \end{bmatrix} = \begin{bmatrix} 0 & s(\phi -\psi) & c(\psi - \phi) $ 0 & c(\psi - \phi) & s(\psi - \phi) $ -1 & 0 & 0 \end{bmatrix}$$
+$$R\left(\psi, \frac{\pi}{2}, \phi\right) = \begin{bmatrix} 0 & c\psi s\phi - s\psi c\phi & c\psi c\phi + s\psi s\phi \\ 0 & s\psi s\phi + c\psi c\phi & s\psi c\phi - c\psi s\phi \\ -1 & 0 & 0 \end{bmatrix} = \begin{bmatrix} 0 & s(\phi -\psi) & c(\psi - \phi) \\ 0 & c(\psi - \phi) & s(\psi - \phi) \\ -1 & 0 & 0 \end{bmatrix}$$
 > Y como vemos, son infinitas las soluciones posibles dado que solamente la resta o suma de los ángulos ($\psi$ y $\phi$) queda determinada de forma acoplada.
 
 ## Acerca de los Jacobianos
@@ -715,7 +715,7 @@ La matriz que relaciona la velocidad de RPY con la velocidad angular es la que d
 
 La relación entre ambos Jacobianos es:
 
-$$\boxed{J_G = \begin{bmatrix} \mathbf{I} & \mathbf{0} $ \mathbf{0} & M(\alpha) \end{bmatrix} J_A}$$
+$$\boxed{J_G = \begin{bmatrix} \mathbf{I} & \mathbf{0} \\ \mathbf{0} & M(\alpha) \end{bmatrix} J_A}$$
 >Acá $\alpha$ representa la orientación general del robot. En nuestro caso era correspondiente con las variables de $\theta$ y $\phi$ de la parametrización con ángulos de Euler.\
 > En robótica en general, al menos para robots fijos, el mapeo que realiza el Jacobiano Geométrico es hacia la velocidad angular expresada en el frame $I$ y no en el frame $B$ como vimos nosotros.
 
@@ -728,23 +728,23 @@ Para eso usamos las aproximaciones de ángulo pequeño $\boxed{c\left(\frac{\del
 $$\delta q \approx 1 + \frac{\delta \theta}{2}\frac{\vec{\omega}}{|\vec{\omega}|} = 1 + \frac{\cancel{|\vec{\omega}|} \delta t}{2}\frac{\vec{\omega}}{\cancel{|\vec{\omega}|}} = 1 + \frac{\vec{\omega} \delta t}{2}$$
 
 Luego utilizamos la propiedades mostrada antes acerca de que la composición de rotaciones se consigue con el producto de cuaterniones
-$$q(t + dt) \approx q(t) \otimes \delta q(t) = q(t) \otimes \begin{bmatrix} 1 $ \frac{\vec{\omega} \delta t}{2} \end{bmatrix}$$
+$$q(t + dt) \approx q(t) \otimes \delta q(t) = q(t) \otimes \begin{bmatrix} 1 \\ \frac{\vec{\omega} \delta t}{2} \end{bmatrix}$$
 
-$$q(t + dt) = q(t) + q(t) \otimes \begin{bmatrix} 0 $ \frac{\vec{\omega} dt}{2} \end{bmatrix}$$
+$$q(t + dt) = q(t) + q(t) \otimes \begin{bmatrix} 0 \\ \frac{\vec{\omega} dt}{2} \end{bmatrix}$$
 
 Luego
 
-$$\frac{q(t + dt) - q(t)}{dt} = \frac{q(t) \otimes \begin{bmatrix} 0 $ \frac{\vec{\omega} dt}{2} \end{bmatrix}}{dt}$$
+$$\frac{q(t + dt) - q(t)}{dt} = \frac{q(t) \otimes \begin{bmatrix} 0 \\ \frac{\vec{\omega} dt}{2} \end{bmatrix}}{dt}$$
 Tomando límite cuando $dt\rightarrow0$ obtenemos
 
-$$\boxed{\dot{q}(t) = \frac{1}{2} q(t) \otimes \begin{bmatrix} 0 $ \vec{\omega} \end{bmatrix}}$$
+$$\boxed{\dot{q}(t) = \frac{1}{2} q(t) \otimes \begin{bmatrix} 0 \\ \vec{\omega} \end{bmatrix}}$$
 > Convención: cuaternión de Hamilton, escalar primero, $q$ rota de cuerpo a inercial: $a^n=q\otimes a^b\otimes q^*$. La composición $q(t+dt)=q(t)\otimes\delta q$ es una postmultiplicación: el incremento se aplica sobre ejes del cuerpo, por lo que $\vec\omega=\omega^b$.
 
-$$\boxed{\dot q=\tfrac12\,q\otimes\begin{bmatrix}0$ \omega^b\end{bmatrix}}$$
+$$\boxed{\dot q=\tfrac12\,q\otimes\begin{bmatrix}0\\ \omega^b\end{bmatrix}}$$
 
 Si la velocidad angular está en el marco inercial, el incremento se aplica sobre ejes inerciales (premultiplicación): $q(t+dt)=\delta q(\omega^n)\otimes q(t)$, y
 
-$$\boxed{\dot q=\tfrac12\begin{bmatrix}0$ \omega^n\end{bmatrix}\otimes q}$$
+$$\boxed{\dot q=\tfrac12\begin{bmatrix}0\\ \omega^n\end{bmatrix}\otimes q}$$
 
 Ambas son equivalentes porque $\omega^n=q\otimes\omega^b\otimes q^*$.
 
@@ -771,24 +771,24 @@ En donde $R$ se expresa de acuerdo a la convención que corresponda (ver [para c
     $$\boxed{\dot{\alpha} = M(\alpha)^{-1} \cdot {}^B \vec{\omega}}$$
 
 * Para la convención de cuaterniones se usa [la relación entre la velocidad angular y la derivada de cuaterniones](#relación-de-velocidad-angular-a-derivada-de-cuaterniones)
-    $$\boxed{\dot{q} = \frac{1}{2} q \otimes \begin{bmatrix} 0 $ {}^{B}\vec{\omega} \end{bmatrix}}$$
+    $$\boxed{\dot{q} = \frac{1}{2} q \otimes \begin{bmatrix} 0 \\ {}^{B}\vec{\omega} \end{bmatrix}}$$
 
 Se sintetizan las ecuaciones en forma matricial para obtener las derivadas temporales de todo el vector de estado
 
 ---
 ### Representación con Ángulos de Euler
 
-$$\begin{bmatrix} {}^I \dot{\vec{x}} $ \dot{\alpha} \end{bmatrix} = \begin{bmatrix} R(\alpha) & \mathbf{0}_{3 \times 3} $ \mathbf{0}_{3 \times 3} & M(\alpha)^{-1} \end{bmatrix} \begin{bmatrix} {}^B \dot{\vec{x}} $ {}^B \vec{\omega} \end{bmatrix}$$
+$$\begin{bmatrix} {}^I \dot{\vec{x}} \\ \dot{\alpha} \end{bmatrix} = \begin{bmatrix} R(\alpha) & \mathbf{0}_{3 \times 3} \\ \mathbf{0}_{3 \times 3} & M(\alpha)^{-1} \end{bmatrix} \begin{bmatrix} {}^B \dot{\vec{x}} \\ {}^B \vec{\omega} \end{bmatrix}$$
 
 ---
 ### Representación con Cuaterniones
 
-$$\begin{bmatrix} {}^I \dot{\vec{x}} $ \dot{q} \end{bmatrix} = \begin{bmatrix} R(q) & \mathbf{0}_{3 \times 3} $ \mathbf{0}_{4 \times 3} & \frac{1}{2}U(q) \end{bmatrix} \begin{bmatrix} {}^B \vec{v} $ {}^B \vec{\omega} \end{bmatrix}$$
+$$\begin{bmatrix} {}^I \dot{\vec{x}} \\ \dot{q} \end{bmatrix} = \begin{bmatrix} R(q) & \mathbf{0}_{3 \times 3} \\ \mathbf{0}_{4 \times 3} & \frac{1}{2}U(q) \end{bmatrix} \begin{bmatrix} {}^B \vec{v} \\ {}^B \vec{\omega} \end{bmatrix}$$
 
 > ver el significado de $U(q)$ al final de la sección en donde se trata el [producto de cuaterniones](#producto-de-cuaterniones)
 
 # Deducción del modelo
-> Usamos como referencia el modelo dinámico presentado en el [paper de Fossen](<../Fuentes/Modelo Dinámico/Modelado utiles/1_1_Fossen_y_Fjellstad.pdf>).
+> Usamos como referencia el modelo dinámico presentado en el [paper de Fossen](<../../Fuentes/Modelo Dinámico/Modelado utiles/1_1_Fossen_y_Fjellstad.pdf>).
 
 Se definen las siguientes variables para un cuerpo rígido en movimiento:
 * $O$: Origen del marco de referencia del cuerpo (*body frame* $B$), el cual se traslada respecto al marco inercial $I$.
@@ -1040,21 +1040,21 @@ $$E_K = \frac{1}{2} \mathbf{v}_O^T M \mathbf{v}_O - \frac{1}{2} M \mathbf{v}_O^T
 
 
 Finalmente se expresa en forma matricial y queda:
-$$E_K = \frac{1}{2} \begin{bmatrix} \mathbf{v}_O $ \boldsymbol{\omega} \end{bmatrix}^T \begin{bmatrix} M \mathbf{I}_{3 \times 3} & -M S(\mathbf{r}_G) $ M S(\mathbf{r}_G) & I_B \end{bmatrix} \begin{bmatrix} \mathbf{v}_O $ \boldsymbol{\omega} \end{bmatrix}$$
+$$E_K = \frac{1}{2} \begin{bmatrix} \mathbf{v}_O \\ \boldsymbol{\omega} \end{bmatrix}^T \begin{bmatrix} M \mathbf{I}_{3 \times 3} & -M S(\mathbf{r}_G) \\ M S(\mathbf{r}_G) & I_B \end{bmatrix} \begin{bmatrix} \mathbf{v}_O \\ \boldsymbol{\omega} \end{bmatrix}$$
 
-Notar que la matriz de esta forma cuadrática es el tensor de masa $[M_{RB}]$ [que calculamos](./modelo-dinamico-del-cuerpo-rigido.md#modelo-dinámico) para el cuerpo rígido cuando aplicamos las ecuaciones de Newton, solo que expresado en el marco inercial.
+Notar que la matriz de esta forma cuadrática es el tensor de masa $[M_{RB}]$ [que calculamos](../modelo-dinamico-del-cuerpo-rigido.md#modelo-dinámico) para el cuerpo rígido cuando aplicamos las ecuaciones de Newton, solo que expresado en el marco inercial.
 
 Se puede expresar la misma energía cinética pero ahora tomando las velocidades en coordenadas del marco de referencia del cuerpo. Para eso transformamos los vectores de velocidad con la matriz de rotación $R$ y considerando el vector de velocidades generalizadas en coordenadas del cuerpo $[\boldsymbol{\nu}_1 \ \boldsymbol{\nu}_2]^T = [\mathbf{v} \ \boldsymbol{\omega}]^T$
 
-$$E_K = \frac{1}{2} \begin{bmatrix} R \boldsymbol{\nu}_1 $ R \boldsymbol{\nu}_2 \end{bmatrix}^T \begin{bmatrix} M \mathbf{I}_{3 \times 3} & -M S(\mathbf{r}_G) $ M S(\mathbf{r}_G) & I_B \end{bmatrix} \begin{bmatrix} R \boldsymbol{\nu}_1 $ R \boldsymbol{\nu}_2 \end{bmatrix}$$
+$$E_K = \frac{1}{2} \begin{bmatrix} R \boldsymbol{\nu}_1 \\ R \boldsymbol{\nu}_2 \end{bmatrix}^T \begin{bmatrix} M \mathbf{I}_{3 \times 3} & -M S(\mathbf{r}_G) \\ M S(\mathbf{r}_G) & I_B \end{bmatrix} \begin{bmatrix} R \boldsymbol{\nu}_1 \\ R \boldsymbol{\nu}_2 \end{bmatrix}$$
 
-$$= \frac{1}{2} \left( \begin{bmatrix} R & 0 $ 0 & R \end{bmatrix} \begin{bmatrix} \boldsymbol{\nu}_1 $ \boldsymbol{\nu}_2 \end{bmatrix} \right)^T \begin{bmatrix} M \mathbf{I}_{3 \times 3} & -M S(\mathbf{r}_G) $ M S(\mathbf{r}_G) & I_B \end{bmatrix} \begin{bmatrix} R & 0 $ 0 & R \end{bmatrix} \begin{bmatrix} \boldsymbol{\nu}_1 $ \boldsymbol{\nu}_2 \end{bmatrix}$$
+$$= \frac{1}{2} \left( \begin{bmatrix} R & 0 \\ 0 & R \end{bmatrix} \begin{bmatrix} \boldsymbol{\nu}_1 \\ \boldsymbol{\nu}_2 \end{bmatrix} \right)^T \begin{bmatrix} M \mathbf{I}_{3 \times 3} & -M S(\mathbf{r}_G) \\ M S(\mathbf{r}_G) & I_B \end{bmatrix} \begin{bmatrix} R & 0 \\ 0 & R \end{bmatrix} \begin{bmatrix} \boldsymbol{\nu}_1 \\ \boldsymbol{\nu}_2 \end{bmatrix}$$
 
-$$= \frac{1}{2} \begin{bmatrix} \boldsymbol{\nu}_1 $ \boldsymbol{\nu}_2 \end{bmatrix}^T \begin{bmatrix} R^T M \mathbf{I}_{3 \times 3} R & -R^T M S(\mathbf{r}_G) R $ R^T M S(\mathbf{r}_G) R & R^T I_B R \end{bmatrix} \begin{bmatrix} \boldsymbol{\nu}_1 $ \boldsymbol{\nu}_2 \end{bmatrix}$$
+$$= \frac{1}{2} \begin{bmatrix} \boldsymbol{\nu}_1 \\ \boldsymbol{\nu}_2 \end{bmatrix}^T \begin{bmatrix} R^T M \mathbf{I}_{3 \times 3} R & -R^T M S(\mathbf{r}_G) R \\ R^T M S(\mathbf{r}_G) R & R^T I_B R \end{bmatrix} \begin{bmatrix} \boldsymbol{\nu}_1 \\ \boldsymbol{\nu}_2 \end{bmatrix}$$
 
-$$= \frac{1}{2} \begin{bmatrix} \boldsymbol{\nu}_1 $ \boldsymbol{\nu}_2 \end{bmatrix}^T \begin{bmatrix} M \mathbf{I}_{3 \times 3} & -M S(\mathbf{r}_G) $ M S(\mathbf{r}_G) & I_B \end{bmatrix} \begin{bmatrix} \boldsymbol{\nu}_1 $ \boldsymbol{\nu}_2 \end{bmatrix}$$
+$$= \frac{1}{2} \begin{bmatrix} \boldsymbol{\nu}_1 \\ \boldsymbol{\nu}_2 \end{bmatrix}^T \begin{bmatrix} M \mathbf{I}_{3 \times 3} & -M S(\mathbf{r}_G) \\ M S(\mathbf{r}_G) & I_B \end{bmatrix} \begin{bmatrix} \boldsymbol{\nu}_1 \\ \boldsymbol{\nu}_2 \end{bmatrix}$$
 
-También se determina la relación entre tensores de inercia con $\mathbf{R}_T = \begin{bmatrix} R & 0 $ 0 & R \end{bmatrix}$:
+También se determina la relación entre tensores de inercia con $\mathbf{R}_T = \begin{bmatrix} R & 0 \\ 0 & R \end{bmatrix}$:
 $$[M_{RB}] = \mathbf{R}_T^T [M_I] \mathbf{R}_T$$
 
 Si en cambio calculábamos la energía cinética integrando con las velocidades de las partículas en el marco del cuerpo hubiéramos obtenido lo mismo, dado que la energía cinética es invariante. La confusión se podría dar si pensamos que las velocidades se miden en el marco de referencia móvil, lo cual no es así ya que las velocidades generalizadas que nosotros expresamos en el marco del body son solamente proyecciones de las velocidades reales. Evidentemente, si las velocidades de las partículas se midieran en el marco del body, la energía cinética del cuerpo sería nula por la condición de rigidez (lo cual sería absurdo).

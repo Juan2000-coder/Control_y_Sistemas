@@ -1,7 +1,7 @@
 # Modelo Dinámico
 
 Partimos de las ecuaciones de fuerza y torque que dedujimos para el [modelo dinámico](./conocimientos-previos-de-robotica.md#deducción-del-modelo) en el documento de conocimientos previos.
-Ahora queremos expresar el modelo de forma matricial y de una forma apropiada según las consideraciones señaladas en el [paper de Fossen](<../Fuentes/Modelo Dinámico/Modelado utiles/1_1_Fossen_y_Fjellstad.pdf>).
+Ahora queremos expresar el modelo de forma matricial y de una forma apropiada según las consideraciones señaladas en el [paper de Fossen](<../../Fuentes/Modelo Dinámico/Modelado utiles/1_1_Fossen_y_Fjellstad.pdf>).
 
 Volvemos a definir las siguientes variables:
 * $O$: Origen del marco de referencia del cuerpo (*body frame* $B$), el cual se traslada respecto al marco inercial $I$.
@@ -31,16 +31,16 @@ $$M S(r_G)\dot{v} + I_O \dot{\omega} - \left[M S(v) - M S(r_G)S(\omega)\right]v 
 
 Agrupamos ahora esas ecuaciones para expresarlo todo en forma matricial
 
-$$\boxed{\begin{bmatrix} M & -M S(r_G) $ M S(r_G) & I_O \end{bmatrix} \begin{bmatrix} \dot{v} $ \dot{\omega} \end{bmatrix} + \begin{bmatrix} \mathbf{0}_{3 \times 3} & -M S(v) - M S(\omega)S(r_G) $ -M S(v) + M S(r_G)S(\omega) & -S(I_O \omega) \end{bmatrix} \begin{bmatrix} v $ \omega \end{bmatrix} = \begin{bmatrix} \tau_1 $ \tau_2 \end{bmatrix}}$$
+$$\boxed{\begin{bmatrix} M & -M S(r_G) \\ M S(r_G) & I_O \end{bmatrix} \begin{bmatrix} \dot{v} \\ \dot{\omega} \end{bmatrix} + \begin{bmatrix} \mathbf{0}_{3 \times 3} & -M S(v) - M S(\omega)S(r_G) \\ -M S(v) + M S(r_G)S(\omega) & -S(I_O \omega) \end{bmatrix} \begin{bmatrix} v \\ \omega \end{bmatrix} = \begin{bmatrix} \tau_1 \\ \tau_2 \end{bmatrix}}$$
 
 A partir de esto definimos los elementos del modelo respecto al Body Frame. El <u>vector de estado $\nu$</u>, <u>la matriz de masa $M_{RB}$</u>, <u>la matriz de términos de Coriolis $C_{RB}(\nu)$</u> y el <u>vector de fuerzas $\tau_{RB}$</u>.
 * $\nu = \begin{bmatrix} \nu_1 &\nu_2\end{bmatrix}^T = \begin{bmatrix} v &\omega\end{bmatrix}^T$
 
-* $M_{RB} = \begin{bmatrix} M & -M S(r_G) $ M S(r_G) & I_O \end{bmatrix}$
+* $M_{RB} = \begin{bmatrix} M & -M S(r_G) \\ M S(r_G) & I_O \end{bmatrix}$
 
-* $C_{RB}(\nu) = \begin{bmatrix} \mathbf{0}_{3 \times 3} & -M S(v) - M S(\omega)S(r_G) $ -M S(v) + M S(r_G)S(\omega) & -S(I_O \omega) \end{bmatrix}$
+* $C_{RB}(\nu) = \begin{bmatrix} \mathbf{0}_{3 \times 3} & -M S(v) - M S(\omega)S(r_G) \\ -M S(v) + M S(r_G)S(\omega) & -S(I_O \omega) \end{bmatrix}$
 
-* $\tau_{RB} = \begin{bmatrix} \tau_1 $ \tau_2 \end{bmatrix}$
+* $\tau_{RB} = \begin{bmatrix} \tau_1 \\ \tau_2 \end{bmatrix}$
 
 Entonces el modelo se expresa de forma sintética como:
 $$\boxed{M_{RB}\dot{\nu} + C_{RB}(\nu)\nu = \tau_{RB}}$$
@@ -54,7 +54,7 @@ $$\boxed{M_{RB}\dot{\nu} + C_{RB}(\nu)\nu = \tau_{RB}}$$
 > El término $M\omega \times (\omega \times r_G)$ en la ecuación de Fuerza se puede expresar como $- MS(S(\omega)r_G)\omega$. Reemplazando y considerando todos los términos de esa ecuación involucrados en Coriolis obtenemos
 > $$0_{3\times3}v- \left[M S(v) + MS(S(\omega)r_G)\right]\omega$$
 > Finalmente $C_{RB}$ queda de la forma
-> $$C_{RB}(\nu) = \begin{bmatrix} \mathbf{0}_{3 \times 3} & -M S(v) - MS(S(\omega)r_G) $ -M S(v) - MS(S(\omega)r_G) & S(S(v)r_G) - S(I_O \omega) \end{bmatrix}$$
+> $$C_{RB}(\nu) = \begin{bmatrix} \mathbf{0}_{3 \times 3} & -M S(v) - MS(S(\omega)r_G) \\ -M S(v) - MS(S(\omega)r_G) & S(S(v)r_G) - S(I_O \omega) \end{bmatrix}$$
 > ### Identidad de Jacobi
 > Partimos del doble producto vectorial de tres vectores arbitrarios $a, b, c$. Desarrollamos la identidad del doble producto y luego sumamos y restamos el término $(c \cdot b)a$. Agrupamos términos para aplicar nuevamente la identidad del doble producto vectorial a los términos agrupados.
 > $$a \times (b \times c) = \overline{(a \cdot c)b} - \underline{(a \cdot b)c} + \underline{(c \cdot b)a} - \overline{(c \cdot b)a}$$

@@ -9,7 +9,7 @@ Af  = 2.85e-2;              % m^2, area frontal
 
 % PLACEHOLDER: Cd axial. 0.27 = medido en tow tank (texto del paper).
 % Referencia: el X_u|u| de la tabla del paper (-1.62) corresponde a Cd ~ 0.11.
-Cd  = 0.27;
+Cd  = 0.267;
 
 beta = 0.2510;              % Blevins, l/d = 7.0 (alpha = 0.03585, beta = alpha*l/d)
 

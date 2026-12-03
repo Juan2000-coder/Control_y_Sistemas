@@ -34,7 +34,7 @@ command -v matlab.exe
 The Simulink project directory is `.Proyecto_Final/Simulink`. Convert it to a Windows path because MATLAB is installed on Windows:
 
 ```bash
-PROJECT_DIR="$(pwd)/.Proyecto_Final/Simulink"
+PROJECT_DIR="$(pwd)/Proyecto_Final/Simulink"
 WIN_PROJECT_DIR="$(wslpath -m "$PROJECT_DIR")"
 ```
 

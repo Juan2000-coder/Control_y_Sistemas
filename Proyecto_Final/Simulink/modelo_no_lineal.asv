@@ -2,7 +2,7 @@
 % Basado en el paper de Prestero para el Remus AUV
 % Verification of a Six-Degree of Freedom Simulation Model for the
 % REMUS Autonomous Underwater Vehicle by Timothy Prestero
-
+clear; clc;
 
 %% CONVENCIONES:
 % nu  = [u v w p q r]'              - velocidad generalizada
@@ -31,11 +31,9 @@ u0           = 1.51;             % Velocidad de referencia [m/s]
 %% 3. POSICION DEL CENTRO DE GRAVEDAD
 
 % CG respecto al CB
-xg = 0;
-yg = 0;
-zg = 1.96e-2;           % [m]
 
-Srg = 
+rg     =  [0;0;1.96e-2];  %[m]
+S_rg = skew(rg);        % S(rg)
 
 %% 4. MOMENTOS DE INERCIA
 % Estos se determinan a partir de la lista de pesos, y eso puede producir
@@ -48,22 +46,13 @@ Srg =
 % controlador.
 
 % Valores del REMUS
-Ixx = 1.77e-1;         % [kg m^2]
-Iyy = 3.45;             % [kg m^2]
-Izz = 3.45;             % [kg m^2]
-
-% Productos de inercia
-
-Ixy = 0;
-Ixz = 0;
-Iyz = 0;
-I = [Ixx Ixy Ixz;
-      Ixy Iyy Iyz;
-      Ixz I]
+I = [1.77e-1,         0.      0;
+               0,    3.45,      0;
+               0,         0, 3.45]; %[kg m^2]
 
 %% 5. MATRIZ DE MASA DE CUERPO RIGIDO
-M_RB = [m*eye(3), -m*Srg;
-              m*Srg,              I];
+M_RB = [m*eye(3), -m*S_rg;
+              m*S_rg,              I];
 % M_RB = [ m,               0,           0,           0,       m*zg,    -m*yg;
 %                 0,              m,           0,    -m*zg,             0,     m*xg;
 %                 0,               0,          m,     m*yg,      -m*xg,           0;
@@ -106,6 +95,7 @@ M_A = - [-9.43e-1,        0,           0,               0,            0,        
 %% 7. MATRIZ DE MASA TOTAL
 
 M = M_RB + M_A;
+Minv = inv(M);
 
 %% 8. COEFICIENTES DE DRAG CUADRATICO
 % Matriz de coeficientes de arrastre cuadrático
@@ -266,19 +256,18 @@ delta_max = deg2rad(13.6);
 % que el torque hidrostático que se produce por la desviación en roll
 % compensa el torque de la hélice y de ahí sale Kprop.
 
-Xprop      = 9.06;          %  [N]
+Xprop      = 8.06;          %  [N]
 Kprop     = 5.41e-1;     %  [N.m]
 nprop      = 1500;         %  [rpm]
 tau_prop = [Xprop; 0; 0; Kprop; 0; 0]; % Vector de entrada del propulsor.
 
 %% 15. CONDICIONES INICIALES
 
-eta0 = zeros(6,1);
-
-nu0 = [u0; 0; 0; 0; 0; 0];
-
+eta_0       = zeros(6,1);
+nu_0        = [u0; 0; 0; 0; 0; 0];
 delta_r0  = 0;
 delta_s0 = 0;
+tau_prop_0 = tau_prop;
 
 %% 16. COMPROBACIONES BASICAS
 

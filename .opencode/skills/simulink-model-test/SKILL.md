@@ -21,6 +21,7 @@ Use this skill to run one AUV integration scenario, inspect the signals logged b
 10. Do not claim that a simulation passed merely because MATLAB completed without an error.
 11. Do not change expected behavior or test criteria just to make a result appear correct.
 12. Do not modify the model, scripts, or documentation unless the user explicitly asks for changes.
+13. When a suspicious response or suspected defect appears, estimate the cost of the next verification step (time, MATLAB runs, tokens). If it would be significant, report it and ask the user before proceeding; if it is quick and cheap, perform it yourself.
 
 ## Run MATLAB from OpenCode in WSL
 

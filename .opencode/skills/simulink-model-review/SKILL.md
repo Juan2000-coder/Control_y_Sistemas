@@ -40,6 +40,13 @@ Important rules:
 
 When performing automated tests, derive expected results from the documented equations and independently verified mathematical properties.
 
+## Incremental execution
+
+- Execute the review in atomic steps: one subsystem, or one checklist section (A–E), per turn.
+- After each step, report the findings for that piece and stop; wait for the user's go-ahead before inspecting the next part.
+- Do not run the whole checklist and produce the final report in a single pass unless the user explicitly requests a complete review.
+- When you detect a suspected defect or something needing human review or modification, estimate the cost of verifying it. If it would take significant time or tokens, report it and ask the user before proceeding; if it is quick and cheap, verify it yourself immediately.
+
 ## 1. Locate the model and supporting files
 
 Use the exact path supplied by the user. If the user has not supplied a path but the current project may contain the model, discover candidates without guessing:

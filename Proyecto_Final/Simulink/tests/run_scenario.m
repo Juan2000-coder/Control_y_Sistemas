@@ -56,7 +56,7 @@ function out = run_scenario(scenario, stopTime)
     simIn = simIn.setVariable('nu_0', nu_0);
     simIn = simIn.setVariable('delta_r0', delta_r0);
     simIn = simIn.setVariable('delta_s0', delta_s0);
-    simIn = simIn.setVariable('tau_prop', tau_prop_scenario);
+    simIn = simIn.setVariable('tau_prop_0', tau_prop_scenario);
 
     simIn = simIn.setModelParameter('StopTime', num2str(stopTime));
 

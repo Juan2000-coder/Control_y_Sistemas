@@ -8,7 +8,7 @@ $$
 
 con:
 * $\rho = 1030\ \mathrm{kg/m^3}$
-* $c_{\mathrm{d}} = 0.27$
+* $c_{\mathrm{d}} = 0.267$
 * $A_f = 2.85 \times 10^{-2}\ \mathrm{m^2}$
 
 ---

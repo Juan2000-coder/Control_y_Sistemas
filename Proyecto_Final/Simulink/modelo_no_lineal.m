@@ -256,7 +256,7 @@ delta_max = deg2rad(13.6);
 % que el torque hidrostático que se produce por la desviación en roll
 % compensa el torque de la hélice y de ahí sale Kprop.
 
-Xprop      = 9.06;          %  [N]
+Xprop      = 8.94;          %  [N]
 Kprop     = 5.41e-1;     %  [N.m]
 nprop      = 1500;         %  [rpm]
 tau_prop = [Xprop; 0; 0; Kprop; 0; 0]; % Vector de entrada del propulsor.
